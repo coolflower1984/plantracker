@@ -42,6 +42,8 @@ button{cursor:pointer;}
 }
 .panel{display:none; padding-top:12px;}
 .panel.active{display:block;}
+/* 全部页底部留白：最后一张长计划卡的 footer 能滚出右下角悬浮球 */
+#tab-all{padding-bottom:82px;}
 .panel-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;}
 .panel-title{font-weight:700; font-size:17px;}
 .head-actions{display:flex; gap:8px;}
@@ -150,6 +152,7 @@ button{cursor:pointer;}
   border-radius:12px; padding:14px 14px; font-size:15px; color:var(--text); text-align:left;}
 .data-btn.danger{color:var(--danger); border-color:#fecaca;}
 .hint{font-size:12px; color:var(--muted); margin-top:8px; line-height:1.6;}
+.hint.warn{color:#b45309;}
 .migrate{background:#eef2ff; border:1px solid #c7d2fe; border-radius:12px; padding:12px 14px; margin-bottom:12px;}
 .migrate-title{font-size:14px; font-weight:700; color:#3730a3; margin-bottom:6px;}
 .migrate-step{font-size:13px; color:#4338ca; line-height:1.7;}
@@ -727,6 +730,114 @@ body.wg-dragging{-webkit-user-select:none;user-select:none;}
 .ibt-opt:active{border-color:#93c5fd; background:#f0f7ff;}
 .ibt-warn{margin-top:11px; font-size:11.5px; color:#b45309; background:#fffbeb;
   border:1px solid #fde68a; border-radius:9px; padding:7px 9px; line-height:1.55; display:none;}
+
+/* ===== 长计划打卡 ===== */
+.lp-sec{margin-bottom:16px;}
+.lp-sec-head{display:flex; align-items:center; gap:8px; margin:0 0 9px;}
+.lp-sec-head b{flex:1 1 auto; min-width:0; font-size:14px; font-weight:800; color:var(--muted);}
+.lp-new{flex:0 0 auto; border:1px dashed #bfdbfe; background:#eff6ff; color:#1d4ed8;
+  font-family:inherit; font-size:12px; font-weight:700; padding:5px 11px; border-radius:999px;}
+.lp-new:active{background:#dbeafe;}
+.lp-empty{background:var(--card); border:1px dashed var(--line); border-radius:14px;
+  padding:16px 14px; font-size:12px; color:var(--muted); line-height:1.7; text-align:center;}
+.lp-card{background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:12px 12px 11px; margin-bottom:10px; box-shadow:0 1px 2px rgba(15,23,42,.04);}
+.lp-head{display:flex; align-items:flex-start; gap:9px;}
+.lp-ico{flex:0 0 auto; width:34px; height:34px; border-radius:11px; background:#eef6ff;
+  display:flex; align-items:center; justify-content:center; font-size:19px; line-height:1;}
+.lp-name{flex:1 1 auto; min-width:0; font-size:14.5px; font-weight:800; line-height:1.35; word-break:break-all;}
+.lp-name em{display:block; font-style:normal; font-size:10.5px; font-weight:500; color:var(--muted); margin-top:3px; line-height:1.45;}
+.lp-menu{flex:0 0 auto; width:29px; height:29px; border:none; border-radius:9px; background:#f1f5f9;
+  color:#64748b; font-size:14px; font-family:inherit; line-height:1;}
+.lp-menu:active{background:#e2e8f0;}
+.lp-stat{display:flex; align-items:center; gap:7px; margin:10px 0 9px;}
+.lp-stat .lp-num{flex:0 0 auto; font-size:11.5px; color:var(--muted); white-space:nowrap;}
+.lp-stat .lp-num b{font-size:16px; font-weight:900; color:var(--primary); margin-right:1px;}
+.lp-bar{flex:1 1 auto; min-width:26px; height:5px; border-radius:999px; background:#eef2f7; overflow:hidden;}
+.lp-bar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#60a5fa,#2563eb);
+  transition:width .28s ease;}
+.lp-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 -2px; padding:2px 2px 3px;}
+.lp-table{display:flex; flex-direction:column; gap:4px;
+  min-width:calc(15px + var(--cols) * 22px + (var(--cols) - 1) * 4px);}
+.lp-row{display:grid; gap:3px; align-items:center;}
+.lp-gno{font-size:10px; font-weight:700; color:#94a3b8; text-align:center; line-height:1; letter-spacing:-.3px;}
+.lp-gno.ok{color:#16a34a; font-size:11px;}
+.lp-cell{position:relative; aspect-ratio:1; width:100%; max-width:56px; justify-self:start; padding:0; border:none; border-radius:5px;
+  background:#eef2f8; box-shadow:inset 0 0 0 1px #e2e9f2;
+  font-size:0; line-height:1; display:flex; align-items:center; justify-content:center;
+  -webkit-tap-highlight-color:transparent; transition:background .15s, transform .12s;}
+/* 填充条：--fill 是当天完成比例，一天一次时就是整格，一天多次时从底部往上涨 */
+.lp-cell::after{content:""; position:absolute; left:0; right:0; bottom:0; height:var(--fill,0%);
+  border-radius:4px; background:linear-gradient(180deg,#dceaff,#c7ddff);
+  transition:height .24s cubic-bezier(.3,1,.4,1); z-index:1; pointer-events:none;}
+.lp-cell i{position:relative; z-index:3; font-style:normal; font-size:clamp(10px, 2.6vw, 15px); line-height:1;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  transform:scale(.35); opacity:0; transition:transform .2s cubic-bezier(.2,1.5,.4,1), opacity .12s;}
+.lp-cell.done{box-shadow:inset 0 0 0 1px #86b4f5;}
+.lp-cell.done i{transform:scale(1); opacity:1;}
+/* 一天多次：图案缩小让出分段，打满才亮出来；分段线只画在已经开始的格子上 */
+.lp-cell.lp-multi::after{background:linear-gradient(180deg,#bfd9fc,#8fbaf4);}
+.lp-cell.lp-multi i{font-size:clamp(8px, 2.1vw, 12px);}
+.lp-cell.lp-multi:not(.done) i{transform:scale(.28); opacity:0;}
+.lp-cell.lp-multi.done:not(.full) i{transform:scale(.62); opacity:.22;}
+.lp-cell.lp-multi.full i{transform:scale(1); opacity:1;}
+.lp-cell.lp-sep.done::before{content:""; position:absolute; inset:0; z-index:2; border-radius:4px; pointer-events:none;
+  background:repeating-linear-gradient(to top, transparent 0, transparent calc(100% / var(--n) - 1px),
+    rgba(37,99,235,.3) calc(100% / var(--n) - 1px), rgba(37,99,235,.3) calc(100% / var(--n)));}
+/* 5 次以上格子太小，分段线会糊成条纹，改用「已打几次」的数字 */
+.lp-cell.lp-many i{display:none;}
+.lp-cell .lp-hits{position:relative; z-index:3; font-size:clamp(7px, 1.9vw, 10px); font-weight:900;
+  color:#14357c; font-variant-numeric:tabular-nums; letter-spacing:-.5px; line-height:1;}
+.lp-cell.past:not(.done){background:#eef3f9; box-shadow:inset 0 0 0 1px #e0e8f2;}
+.lp-cell.today{box-shadow:0 0 0 2px #2563eb;}
+.lp-cell.today:not(.done){background:#fff;}
+.lp-cell.future{pointer-events:none;}
+.lp-cell.future:not(.done){background:#f6f9fd; box-shadow:inset 0 0 0 1px #ebf1f9; opacity:1;}
+.lp-cell.pop i{animation:lpPop .38s cubic-bezier(.2,1.6,.4,1);}
+@keyframes lpPop{0%{transform:scale(.2) rotate(-14deg);} 60%{transform:scale(1.25) rotate(6deg);} 100%{transform:scale(1) rotate(0);}}
+.lp-foot{display:flex; align-items:center; gap:7px; margin-top:8px; font-size:10.5px; color:var(--muted); line-height:1.4;}
+.lp-foot .lp-day{flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.lp-foot b{font-weight:700; color:#334155;}
+.lp-tag{flex:0 0 auto; padding:2px 7px; border-radius:999px; background:#f1f5f9; color:#64748b; font-size:10px;}
+.lp-tag.ok{background:#dcfce7; color:#15803d;}
+.lp-bump{flex:0 0 auto; border:none; border-radius:999px; background:#eff6ff; color:#2563eb;
+  font-family:inherit; font-size:10px; font-weight:800; padding:3px 9px; line-height:1.35;
+  -webkit-tap-highlight-color:transparent;}
+.lp-bump:active{background:#dbeafe;}
+.lp-bump.on{background:#dcfce7; color:#15803d;}
+/* 折叠：章节整块 + 单张卡片 */
+.lp-cnt{font-weight:700; color:#94a3b8; letter-spacing:0;}
+.lp-sec-btn{flex:0 0 auto; border:1px solid var(--line); background:#fff; color:#475569;
+  font-family:inherit; font-size:12px; font-weight:700; padding:5px 10px; border-radius:999px; line-height:1.2;}
+.lp-sec-btn:active{background:#f1f5f9;}
+.lp-sec-sum{display:none; background:var(--card); border:1px dashed var(--line); border-radius:12px;
+  padding:11px 13px; font-size:12px; color:var(--muted); line-height:1.6;}
+.lp-sec-sum b{color:var(--text); font-weight:800;}
+.lp-sec.folded .lp-cards{display:none;}
+.lp-sec.folded .lp-sec-sum{display:block;}
+.lp-fold{flex:0 0 auto; width:24px; height:29px; border:none; border-radius:9px; background:transparent;
+  color:#94a3b8; font-size:13px; font-family:inherit; line-height:1; padding:0;
+  display:flex; align-items:center; justify-content:center;}
+.lp-fold:active{background:#f1f5f9;}
+.lp-card.folded .lp-scroll,.lp-card.folded .lp-foot{display:none;}
+.lp-card.folded{padding-bottom:10px;}
+.lp-card.folded .lp-stat{margin-bottom:0;}
+/* 新建/编辑长计划 */
+.lp-icons{display:grid; grid-template-columns:repeat(4, 1fr); gap:7px;}
+.lp-icon-btn{height:53px; border:1px solid var(--line); background:#fff; border-radius:11px;
+  font-family:inherit; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:2px; padding:0; font-size:20px; line-height:1;}
+.lp-icon-btn em{font-size:9.5px; font-style:normal; color:#64748b; line-height:1; letter-spacing:.2px;}
+.lp-icon-btn.on{border-color:#2563eb; background:#eff6ff; box-shadow:0 0 0 2px rgba(37,99,235,.14);}
+.lp-icon-btn.on em{color:#1d4ed8; font-weight:700;}
+.lp-two{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.lp-two .form-row{margin-bottom:0;}
+.lp-three{display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px;}
+.lp-three .form-row{margin-bottom:0;}
+.lp-summary{margin-top:12px; padding:9px 11px; border-radius:10px; background:#eff6ff;
+  border:1px solid #bfdbfe; color:#1e40af; font-size:12px; line-height:1.65;}
+.lp-summary b{font-weight:800;}
+.lp-summary.warn{background:#fffbeb; border-color:#fde68a; color:#b45309;}
 </style>
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-startup-image" href="icon-512.png">
@@ -799,6 +910,7 @@ body.kb-open .sheet{ max-height:calc(var(--vvh, 100vh) * .78); }
         <button class="btn-icon accent" id="btn-add-plan-all" aria-label="添加计划">＋</button>
       </div>
     </div>
+    <div id="long-plans"></div>
     <div id="all-list"></div>
   </section>
 
@@ -1062,6 +1174,56 @@ body.kb-open .sheet{ max-height:calc(var(--vvh, 100vh) * .78); }
       <button class="btn btn-ghost" id="btn-ps-cancel2">取消</button>
       <button class="btn btn-danger" id="btn-ps-delete">删除</button>
       <button class="btn btn-primary" id="btn-ps-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 长计划 Sheet -->
+<div class="backdrop" id="lp-backdrop"></div>
+<div class="sheet" id="lp-sheet">
+  <div class="sheet-head">
+    <div class="sheet-title" id="lp-sheet-title">新建长计划</div>
+    <button class="sheet-close" id="btn-lp-cancel" aria-label="关闭">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="form-row">
+      <label>名称 <span class="req">*</span></label>
+      <input type="text" id="lp-name" maxlength="30" placeholder="例如：100 天跑步 / 30 天背单词">
+    </div>
+    <div class="form-row">
+      <label>打卡成功的图标</label>
+      <div class="lp-icons" id="lp-icons"></div>
+      <div class="hint">每天打卡后，格子里就盖上这枚章；换个图标，整张表的气质都变了。</div>
+    </div>
+    <div class="lp-three">
+      <div class="form-row">
+        <label>每组天数</label>
+        <input type="text" id="lp-group-days" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" value="10">
+      </div>
+      <div class="form-row">
+        <label>一共几组</label>
+        <input type="text" id="lp-groups" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" value="10">
+      </div>
+      <div class="form-row">
+        <label>每天几次</label>
+        <input type="text" id="lp-per-day" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" value="1">
+      </div>
+    </div>
+    <div class="hint" id="lp-per-hint" style="margin-top:6px;">一天打一次就填 1；早中晚各一次填 3。</div>
+    <div class="form-row" style="margin-top:10px;">
+      <label>每组完成几次算达标</label>
+      <input type="text" id="lp-target" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" value="8">
+      <div class="hint" id="lp-target-hint">8 / 10 天：这一组打过 8 次就算达标。</div>
+    </div>
+    <div class="form-row">
+      <label>开始日期</label>
+      <input type="date" id="lp-start">
+    </div>
+    <div class="lp-summary" id="lp-summary"></div>
+    <div class="sheet-btns">
+      <button class="btn btn-ghost" id="btn-lp-cancel2">取消</button>
+      <button class="btn btn-danger" id="btn-lp-delete" style="display:none;">删除</button>
+      <button class="btn btn-primary" id="btn-lp-save">保存</button>
     </div>
   </div>
 </div>
@@ -1562,7 +1724,31 @@ function normalize(d){
   }).map(function(x){
     return {id: x.id || uid(), task: String(x.task).trim().slice(0, 60), createdAt: Number(x.createdAt) || Date.now()};
   }) : [];
-  return {slots:slots, slotMode:slotModeV, courses:courses, plans:plans, currentWeek:currentWeek, weekAnchor:weekAnchor, weekBase:weekBase, checkins:checkins, weeklyReflections:weeklyReflections, showCheck:showCheck, showWeekOverview:showWeekOverview, classNotes:classNotes, skips:skips, cardState:cardState, inbox:inbox, semesterId:d.semesterId || null};
+  /* 长计划：每组 groupDays 天、每天 perDay 次、共 groups 组；每组累计 target 次算达标 */
+  var longPlans = Array.isArray(d.longPlans) ? d.longPlans.filter(function(x){
+    return x && typeof x.name === "string" && x.name.trim();
+  }).map(function(x){
+    var gd = Math.min(60, Math.max(1, parseInt(x.groupDays, 10) || 10));
+    var gs = Math.min(36, Math.max(1, parseInt(x.groups, 10) || 1));
+    var pd = Math.min(6, Math.max(1, parseInt(x.perDay, 10) || 1));
+    var total = gd * gs, marks = {};
+    if(x.marks && typeof x.marks === "object"){
+      Object.keys(x.marks).forEach(function(k){
+        var i = Number(k), v = Number(x.marks[k]) || 0;
+        if(!isNaN(i) && i >= 0 && i < total && v > 0){
+          if(v > 100) v = 1;              /* 旧版存的是时间戳，一律当打过 1 次 */
+          marks[i] = Math.min(pd, v);
+        }
+      });
+    }
+    return {id: x.id || uid(), name: String(x.name).trim().slice(0, 30), icon: lpIcon(x.icon).k,
+      groupDays: gd, groups: gs, perDay: pd,
+      target: Math.min(gd * pd, Math.max(1, parseInt(x.target, 10) || gd * pd)),
+      startDate: /^\d{4}-\d{2}-\d{2}$/.test(x.startDate) ? x.startDate : todayStr(),
+      marks: marks, createdAt: Number(x.createdAt) || Date.now(),
+      updatedAt: Number(x.updatedAt) || Number(x.createdAt) || Date.now()};
+  }) : [];
+  return {slots:slots, slotMode:slotModeV, courses:courses, plans:plans, currentWeek:currentWeek, weekAnchor:weekAnchor, weekBase:weekBase, checkins:checkins, weeklyReflections:weeklyReflections, showCheck:showCheck, showWeekOverview:showWeekOverview, classNotes:classNotes, skips:skips, cardState:cardState, inbox:inbox, longPlans:longPlans, semesterId:d.semesterId || null};
 }
 
 function loadData(){
@@ -2255,12 +2441,383 @@ function planCardHTML(p){
     '<div class="progress"><div class="progress-fill' + (comp>=100 ? " done" : "") + '" style="width:' + comp + '%"></div></div>' + extra + '</div>';
 }
 
+/* ============ 长计划（打卡表格） ============ */
+var LP_ICONS = [
+  {k:"run",   e:"🏃", n:"跑步"},
+  {k:"book",  e:"📚", n:"阅读"},
+  {k:"gym",   e:"💪", n:"健身"},
+  {k:"zen",   e:"🧘", n:"冥想"},
+  {k:"water", e:"💧", n:"喝水"},
+  {k:"moon",  e:"🌙", n:"早睡"},
+  {k:"salad", e:"🥗", n:"吃菜"},
+  {k:"guitar",e:"🎸", n:"练琴"},
+  {k:"pen",   e:"✍️", n:"写作"},
+  {k:"brain", e:"🧠", n:"背单词"},
+  {k:"sun",   e:"☀️", n:"早起"},
+  {k:"art",   e:"🎨", n:"画画"},
+  {k:"dog",   e:"🐶", n:"遛狗"},
+  {k:"rocket",e:"🚀", n:"项目"},
+  {k:"broom", e:"🧹", n:"整理"},
+  {k:"sprout",e:"🌱", n:"习惯"}
+];
+var LP_MAX_DAYS = 400;
+function lpIcon(k){
+  for(var i = 0; i < LP_ICONS.length; i++){ if(LP_ICONS[i].k === k) return LP_ICONS[i]; }
+  return LP_ICONS[0];
+}
+function lpShift(dateStr, n){
+  var p = String(dateStr).split("-");
+  var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  d.setDate(d.getDate() + Number(n || 0));
+  return toDateStr(d);
+}
+function lpDiff(a, b){
+  var A = String(a).split("-"), B = String(b).split("-");
+  return Math.round((Date.UTC(+B[0], +B[1] - 1, +B[2]) - Date.UTC(+A[0], +A[1] - 1, +A[2])) / 86400000);
+}
+function lpTotal(lp){ return lp.groupDays * lp.groups; }
+/* 每天要打几次：1（默认，一天一格）到 6（早中晚、吃药三次、喝水六杯） */
+function lpPer(lp){ var n = parseInt(lp.perDay, 10); return Math.min(6, Math.max(1, isNaN(n) ? 1 : n)); }
+function lpHits(lp, i){
+  var v = Number(lp.marks && lp.marks[i]) || 0;
+  if(v > 100) v = 1;                    /* 旧版存时间戳 */
+  if(v <= 0) return 0;
+  return Math.min(lpPer(lp), v);
+}
+function lpDone(lp, i){ return lpHits(lp, i) > 0; }
+function lpFull(lp, i){ return lpHits(lp, i) >= lpPer(lp); }
+function lpDoneCount(lp){
+  var n = 0;
+  Object.keys(lp.marks || {}).forEach(function(k){ n += lpHits(lp, k); });
+  return n;
+}
+function lpGroupDone(lp, g){
+  var from = g * lp.groupDays, to = Math.min(from + lp.groupDays, lpTotal(lp)), n = 0;
+  for(var i = from; i < to; i++){ n += lpHits(lp, i); }
+  return n;
+}
+function lpGroupOK(lp, g){ return lpGroupDone(lp, g) >= lp.target; }
+function lpOkGroups(lp){
+  var n = 0;
+  for(var g = 0; g < lp.groups; g++){ if(lpGroupOK(lp, g)) n++; }
+  return n;
+}
+function lpFind(id){
+  var list = data.longPlans || [];
+  for(var i = 0; i < list.length; i++){ if(list[i].id === id) return list[i]; }
+  return null;
+}
+/* -------- 折叠状态：只存本机，跟着 data 同步没意义 -------- */
+var LP_FOLD_KEY = "planTrackerLpFoldV1";
+var lpFold = (function(){
+  try{
+    var o = JSON.parse(localStorage.getItem(LP_FOLD_KEY) || "{}");
+    return {sec: !!o.sec, cards: o.cards || {}};
+  }catch(e){ return {sec:false, cards:{}}; }
+})();
+function lpFoldSave(){
+  try{ localStorage.setItem(LP_FOLD_KEY, JSON.stringify(lpFold)); }catch(e){}
+}
+function lpToggleCard(id){
+  lpFold.cards[id] = !lpFold.cards[id];
+  lpFoldSave(); renderLongPlans();
+}
+function lpToggleSec(){
+  lpFold.sec = !lpFold.sec;
+  lpFoldSave(); renderLongPlans();
+}
+function lpSectionSummary(list){
+  var groups = 0, ok = 0, due = 0;
+  list.forEach(function(lp){
+    groups += lp.groups; ok += lpOkGroups(lp);
+    var t = lpDiff(lp.startDate, todayStr());
+    if(t >= 0 && t < lpTotal(lp) && !lpFull(lp, t)) due++;
+  });
+  return list.length + " 个长计划 · 已达标 <b>" + ok + "/" + groups + '</b> 组' +
+         (due ? " · 今天还有 <b>" + due + "</b> 个没打满" : " · 今天都打满了");
+}
+function lpCardHTML(lp){
+  var cols = lp.groupDays, total = lpTotal(lp), per = lpPer(lp);
+  var today = lpDiff(lp.startDate, todayStr());
+  var ok = lpOkGroups(lp), done = lpDoneCount(lp);
+  var pct = lp.groups ? Math.round(ok * 100 / lp.groups) : 0;
+  var ic = lpIcon(lp.icon);
+  var curG = today < 0 ? 0 : Math.min(lp.groups - 1, Math.floor(today / cols));
+  var curDone = lpGroupDone(lp, curG);
+  var folded = !!lpFold.cards[lp.id];
+  var inRange = today >= 0 && today < total;
+  var todayHits = inRange ? lpHits(lp, today) : 0;
+  var rows = "";
+  for(var g = 0; g < lp.groups; g++){
+    var gok = lpGroupOK(lp, g);
+    rows += '<div class="lp-row" style="grid-template-columns:15px repeat(' + cols + ',minmax(0,1fr))">' +
+            '<span class="lp-gno' + (gok ? " ok" : "") + '">' + (gok ? "✓" : (g + 1)) + '</span>';
+    for(var c = 0; c < cols; c++){
+      var i = g * cols + c;
+      if(i >= total) break;
+      var hits = lpHits(lp, i);
+      var cls = "lp-cell";
+      if(hits > 0) cls += " done";
+      if(hits >= per) cls += " full";
+      if(per > 1){ cls += " lp-multi"; if(per <= 4) cls += " lp-sep"; else cls += " lp-many"; }
+      if(i === today) cls += " today";
+      else if(i > today) cls += " future";
+      else if(!hits) cls += " past";
+      var st = "--fill:" + Math.round(hits * 100 / per) + "%";
+      if(per > 1 && per <= 4) st += ";--n:" + per;
+      var lab = "第 " + (i + 1) + " 天" + (per > 1 ? "，" + hits + "/" + per + " 次" : (hits ? "，已打卡" : "，未打卡"));
+      rows += '<button type="button" class="' + cls + '" style="' + st + '" data-lp="' + esc(lp.id) + '" data-i="' + i +
+              '" aria-label="' + lab + '"><i>' + ic.e + '</i>' +
+              (per >= 5 && hits > 0 ? '<b class="lp-hits">' + hits + '</b>' : '') + '</button>';
+    }
+    rows += '</div>';
+  }
+  var dayTxt;
+  if(today < 0) dayTxt = lp.startDate.slice(5) + " 开始 · 还有 " + (-today) + " 天";
+  else if(today >= total) dayTxt = "已走完 " + total + " 天 · 截止 " + lpShift(lp.startDate, total - 1).slice(5);
+  else dayTxt = "今天 " + lpShift(lp.startDate, today).slice(5) + " · 第 " + (today + 1) + " 天";
+  if(per > 1 && inRange) dayTxt += " · 今天 " + todayHits + "/" + per;
+  var sub = per > 1
+    ? "每组 " + cols + " 天 · 每天 " + per + " 次 · 打满 " + lp.target + " 次达标"
+    : "每组 " + cols + " 天 · 每组打 " + lp.target + " 次达标";
+  return '<div class="lp-card' + (folded ? " folded" : "") + '" data-lpcard="' + esc(lp.id) + '">' +
+    '<div class="lp-head">' +
+      '<div class="lp-ico">' + ic.e + '</div>' +
+      '<div class="lp-name">' + esc(lp.name) + '<em>' + sub + ' · 共 ' + lp.groups + ' 组</em></div>' +
+      '<button type="button" class="lp-fold" data-lp-fold="' + esc(lp.id) + '" aria-expanded="' + (!folded) +
+        '" aria-label="' + (folded ? "展开这张表" : "收起这张表") + '">' + (folded ? "▸" : "▾") + '</button>' +
+      '<button type="button" class="lp-menu" data-lp-edit="' + esc(lp.id) + '" aria-label="设置">⋯</button>' +
+    '</div>' +
+    '<div class="lp-stat"><span class="lp-num"><b>' + ok + '</b>/' + lp.groups + ' 组达标</span>' +
+      '<div class="lp-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<span class="lp-num">累计 ' + done + ' 次</span></div>' +
+    '<div class="lp-scroll"><div class="lp-table" style="--cols:' + cols + '">' + rows + '</div></div>' +
+    '<div class="lp-foot">' +
+      (inRange ? '<button type="button" class="lp-bump' + (todayHits >= per ? " on" : "") +
+        '" data-lp-bump="' + esc(lp.id) + '"' + (todayHits >= per ? " disabled" : "") + '>' +
+        (todayHits >= per ? "今天满了" : "今天 +1") + '</button>' : "") +
+      '<span class="lp-day">' + dayTxt + '</span>' +
+      '<span class="lp-tag' + (curDone >= lp.target ? " ok" : "") + '">本组 ' + curDone + '/' + lp.target + '</span></div>' +
+  '</div>';
+}
+function renderLongPlans(){
+  var box = document.getElementById("long-plans");
+  if(!box) return;
+  var list = data.longPlans || [];
+  var secFolded = !!lpFold.sec && list.length > 0;
+  var html = '<div class="lp-sec' + (secFolded ? " folded" : "") + '">' +
+             '<div class="lp-sec-head"><b>🎯 长计划<span class="lp-cnt">' +
+             (list.length ? " · " + list.length : "") + '</span></b>' +
+             (list.length ? '<button type="button" class="lp-sec-btn" id="btn-lp-sec" aria-expanded="' +
+               (!secFolded) + '">' + (secFolded ? "展开" : "收起") + '</button>' : "") +
+             '<button type="button" class="lp-new" id="btn-lp-new">＋ 新建</button></div>';
+  if(!list.length){
+    html += '<div class="lp-empty">100 天跑步、30 天背单词这种「跨很多天、每天只要打一下卡」的事放这儿。<br>' +
+            '每组一行，格子数就是每组天数；一天要打几次（早中晚）也能设，每组累计打满几次达标你自己定。</div>';
+  } else {
+    html += '<div class="lp-sec-sum" data-lp-expand="1">' + lpSectionSummary(list) + '</div>';
+    html += '<div class="lp-cards">' + list.map(lpCardHTML).join("") + '</div>';
+  }
+  box.innerHTML = html + '</div>';
+}
+function lpFlash(id, i){
+  var el = document.querySelector('.lp-cell[data-lp="' + id + '"][data-i="' + i + '"]');
+  if(!el) return;
+  el.classList.add("pop");
+  setTimeout(function(){ el.classList.remove("pop"); }, 420);
+}
+function lpTap(id, i){
+  var lp = lpFind(id);
+  if(!lp) return;
+  i = Number(i);
+  if(!(i >= 0) || i >= lpTotal(lp)) return;
+  var today = lpDiff(lp.startDate, todayStr());
+  if(i > today){ toast("还没到那一天，先过好今天"); return; }
+  var per = lpPer(lp), hits = lpHits(lp, i);
+  lp.marks = lp.marks || {};
+  var who = i === today ? "今天" : "补卡 " + lpShift(lp.startDate, i).slice(5);
+  /* 一格点满再点 = 清空这天，省得再给撤销单独找个手势 */
+  if(hits >= per){
+    delete lp.marks[i];
+    lp.updatedAt = Date.now();
+    saveData(); renderLongPlans();
+    toast(who + " 已清空");
+    return;
+  }
+  var next = hits + 1;
+  lp.marks[i] = next;
+  lp.updatedAt = Date.now();
+  saveData(); renderLongPlans(); lpFlash(id, i);
+  var g = Math.floor(i / lp.groupDays), gd = lpGroupDone(lp, g);
+  var cnt = per > 1 ? " " + next + "/" + per + " 次" : " 打卡";
+  if(gd >= lp.target) toast(who + cnt + " · 第 " + (g + 1) + " 组达标（" + gd + "/" + lp.target + "）");
+  else toast(who + cnt + " · 本组 " + gd + "/" + lp.target);
+}
+/* footer 上的「今天 +1」：来不及翻格子时一键补齐今天的次数 */
+function lpBumpToday(id){
+  var lp = lpFind(id);
+  if(!lp) return;
+  var i = lpDiff(lp.startDate, todayStr());
+  if(i < 0 || i >= lpTotal(lp)) return;
+  if(lpFull(lp, i)){ toast("今天已经打满了"); return; }
+  lpTap(id, i);
+}
+
+/* -------- 新建 / 编辑长计划 -------- */
+var lpEditing = null, lpPickedIcon = "run", lpTargetTouched = false;
+function lpClamp(v, lo, hi){ v = parseInt(v, 10); if(!v || v < lo) return lo; if(v > hi) return hi; return v; }
+function renderLpIcons(){
+  var box = document.getElementById("lp-icons");
+  if(!box) return;
+  box.innerHTML = LP_ICONS.map(function(ic){
+    return '<button type="button" class="lp-icon-btn' + (ic.k === lpPickedIcon ? " on" : "") +
+           '" data-lp-icon="' + ic.k + '" aria-label="' + ic.n + '" title="' + ic.n + '">' +
+           ic.e + '<em>' + ic.n + '</em></button>';
+  }).join("");
+}
+/* 读输入框：只认数字，空着返回 null（边打边读，绝不回写 value，
+   否则用户打「12」时先被打成 1、再被打成 10，永远打不进两位以上的数） */
+function lpNum(el){
+  var v = String(el.value == null ? "" : el.value).replace(/[^\d]/g, "");
+  return v ? parseInt(v, 10) : null;
+}
+function lpEff(){
+  var gdEl = document.getElementById("lp-group-days");
+  var gsEl = document.getElementById("lp-groups");
+  var tEl  = document.getElementById("lp-target");
+  var pdEl = document.getElementById("lp-per-day");
+  var gdR = lpNum(gdEl), gsR = lpNum(gsEl), tgR = lpNum(tEl), pdR = lpNum(pdEl);
+  var gd = gdR == null ? 10 : Math.max(1, Math.min(60, gdR));
+  var gs = gsR == null ? 10 : Math.max(1, Math.min(36, gsR));
+  var pd = pdR == null ? 1 : Math.max(1, Math.min(6, pdR));
+  var cap = gd * pd;
+  var tg = tgR == null ? cap : Math.max(1, Math.min(cap, tgR));
+  return {gd:gd, gs:gs, pd:pd, cap:cap, tg:tg, tgR:tgR, pdR:pdR, els:{gd:gdEl, gs:gsEl, tg:tEl, pd:pdEl}};
+}
+function lpFormSync(){
+  var e = lpEff();
+  e.els.tg.max = e.cap;
+  var total = e.gd * e.gs;
+  var start = document.getElementById("lp-start").value || todayStr();
+  var end = lpShift(start, total - 1);
+  var sum = document.getElementById("lp-summary");
+  var over = total > LP_MAX_DAYS;
+  sum.className = "lp-summary" + (over ? " warn" : "");
+  sum.innerHTML = over
+    ? "一共 <b>" + total + "</b> 天，超过上限 " + LP_MAX_DAYS + " 天了。把每组天数或组数调小一点。"
+    : "一共 <b>" + total + "</b> 天：<b>" + start + " → " + end + "</b>，每组 <b>" + e.gd + "</b> 天" +
+      (e.pd > 1 ? "、每天 <b>" + e.pd + "</b> 次" : "") +
+      "，累计打过 <b>" + e.tg + "</b> 次就算这一组达标。";
+  var hEl = document.getElementById("lp-target-hint");
+  var overT = e.tgR != null && e.tgR > e.cap;
+  hEl.className = "hint" + (overT ? " warn" : "");
+  hEl.textContent = overT
+    ? (e.pd > 1
+        ? "每组一共 " + e.cap + " 次（" + e.gd + " 天 × 每天 " + e.pd + " 次），最多填 " + e.cap +
+          "；离开输入框会按 " + e.cap + " 算。"
+        : "每组只有 " + e.gd + " 天，达标次数最多 " + e.gd + " 次；离开输入框会按 " + e.gd + " 算。")
+    : (e.pd > 1
+        ? e.tg + " / " + e.cap + " 次：每组 " + e.gd + " 天 × 每天 " + e.pd + " 次，累计打过 " + e.tg + " 次就算达标。"
+        : e.tg + " / " + e.gd + " 天：这一组打过 " + e.tg + " 次就算达标" +
+          (e.gd > 1 ? "（最多 " + e.gd + " 次）" : "") + "。");
+  var pHint = document.getElementById("lp-per-hint");
+  if(pHint){
+    if(e.pdR != null && e.pdR > 6){
+      pHint.className = "hint warn";
+      pHint.textContent = "每天最多 6 次；离开输入框会按 6 算。";
+    } else if(e.pd === 1){
+      pHint.className = "hint";
+      pHint.textContent = "一天打一次就填 1；早中晚各一次填 3，格子里会分成 3 段。";
+    } else {
+      pHint.className = "hint";
+      pHint.textContent = "每天 " + e.pd + " 次：格子分成 " + e.pd + " 段，点一下涨一段，点满了变成实心。";
+    }
+  }
+}
+/* 失焦 / 点回车时再收口：把越界或空着的输入改写成合法值 */
+function lpFormCommit(){
+  var e = lpEff();
+  e.els.gd.value = e.gd; e.els.gs.value = e.gs; e.els.tg.value = e.tg;
+  if(e.els.pd) e.els.pd.value = e.pd;
+  lpFormSync();
+}
+function openLpSheet(lp){
+  lpEditing = lp ? lp.id : null;
+  lpPickedIcon = lp ? lp.icon : "run";
+  document.getElementById("lp-sheet-title").textContent = lp ? "编辑长计划" : "新建长计划";
+  document.getElementById("btn-lp-delete").style.display = lp ? "block" : "none";
+  document.getElementById("lp-name").value = lp ? lp.name : "";
+  document.getElementById("lp-group-days").value = lp ? lp.groupDays : 10;
+  document.getElementById("lp-groups").value = lp ? lp.groups : 10;
+  document.getElementById("lp-target").value = lp ? lp.target : 8;
+  document.getElementById("lp-per-day").value = lp ? lpPer(lp) : 1;
+  document.getElementById("lp-start").value = lp ? lp.startDate : todayStr();
+  renderLpIcons(); lpTargetTouched = !!lp; lpFormCommit();
+  document.getElementById("lp-sheet").classList.add("open");
+  document.getElementById("lp-backdrop").classList.add("open");
+}
+function closeLpSheet(){
+  document.getElementById("lp-sheet").classList.remove("open");
+  document.getElementById("lp-backdrop").classList.remove("open");
+  lpEditing = null;
+}
+function saveLpForm(){
+  var name = String(document.getElementById("lp-name").value || "").trim();
+  if(!name){ toast("给这个计划起个名字"); return; }
+  var e = lpEff();
+  var gd = e.gd, gs = e.gs, tg = e.tg, pd = e.pd;
+  e.els.gd.value = gd; e.els.gs.value = gs; e.els.tg.value = tg;
+  if(e.els.pd) e.els.pd.value = pd;
+  var start = document.getElementById("lp-start").value || todayStr();
+  var total = gd * gs;
+  if(total > LP_MAX_DAYS){ toast("总天数超过 " + LP_MAX_DAYS + " 天了"); return; }
+  if(lpEditing){
+    var lp = lpFind(lpEditing);
+    if(!lp){ closeLpSheet(); return; }
+    lp.name = name.slice(0, 30); lp.icon = lpPickedIcon;
+    lp.groupDays = gd; lp.groups = gs; lp.target = tg; lp.perDay = pd; lp.startDate = start;
+    var kept = {}, lost = 0;
+    Object.keys(lp.marks || {}).forEach(function(k){
+      var i = Number(k);
+      if(i >= 0 && i < total) kept[i] = Math.min(pd, Number(lp.marks[k]) > 100 ? 1 : Number(lp.marks[k]) || 0);
+      else lost++;
+    });
+    lp.marks = kept;
+    lp.updatedAt = Date.now();
+    lpFold.cards[lp.id] = false; lpFold.sec = false; lpFoldSave();
+    saveData(); closeLpSheet(); renderLongPlans();
+    toast(lost ? "已保存，超出范围的 " + lost + " 条打卡已清掉" : "已保存");
+    return;
+  }
+  data.longPlans = data.longPlans || [];
+  var fresh = {id: uid(), name: name.slice(0, 30), icon: lpPickedIcon,
+    groupDays: gd, groups: gs, perDay: pd, target: tg, startDate: start, marks: {},
+    createdAt: Date.now(), updatedAt: Date.now()};
+  data.longPlans.push(fresh);
+  lpFold.cards[fresh.id] = false; lpFold.sec = false; lpFoldSave();
+  saveData(); closeLpSheet(); renderLongPlans();
+  toast("已创建 · 共 " + total + " 天，今天就能开始打卡");
+}
+function deleteLp(){
+  var lp = lpFind(lpEditing);
+  if(!lp) return;
+  askConfirm("删除长计划", "将删除「" + lp.name + "」和它的全部打卡记录，不可恢复。", function(){
+    data.longPlans = (data.longPlans || []).filter(function(x){ return x.id !== lp.id; });
+    saveData(); closeLpSheet(); renderLongPlans();
+    toast("已删除");
+  });
+}
+
 /* ============ 渲染：全部计划 ============ */
 function renderAll(){
   var groups = {};
   data.plans.forEach(function(p){ (groups[p.date] = groups[p.date] || []).push(p); });
   var dates = Object.keys(groups).sort(function(a,b){ return a < b ? 1 : -1; });
-  if(!dates.length){ document.getElementById("all-list").innerHTML = '<div class="empty">暂无计划，点右上角 ＋ 添加</div>'; return; }
+  if(!dates.length){
+    var tip = (data.longPlans && data.longPlans.length) ? "还没有按天排的计划，点右上角 ＋ 添加" : "暂无计划，点右上角 ＋ 添加";
+    document.getElementById("all-list").innerHTML = '<div class="empty">' + tip + '</div>';
+    return;
+  }
   var html = "";
   dates.forEach(function(date){
     var plans = groups[date].sort(function(a,b){
@@ -3995,7 +4552,7 @@ function semStats(id){
 function blankData(mode){
   mode = mode === "grad" ? "grad" : "school";
   return {slots: cloneSlots(mode === "grad" ? GRAD_SLOTS : DEFAULT_SLOTS), slotMode: mode,
-    courses:[], plans:[], inbox:[], currentWeek:1, weekAnchor: mondayOf(todayStr()), weekBase:1, checkins:[], weeklyReflections:[],
+    courses:[], plans:[], inbox:[], longPlans:[], currentWeek:1, weekAnchor: mondayOf(todayStr()), weekBase:1, checkins:[], weeklyReflections:[],
     showCheck:true, showWeekOverview:true, classNotes:[], skips:[],
     cardState: (typeof data !== "undefined" && data && data.cardState) ? JSON.parse(JSON.stringify(data.cardState)) : {seen:{}, lastVersion:null},
     semesterId: semState ? semState.current : null};
@@ -4265,7 +4822,7 @@ function autoSyncWeek(){
   saveData();
   return data.currentWeek !== before ? data.currentWeek : 0;
 }
-function refreshAll(){ renderToday(); renderAll(); renderTimetable(); renderReview(); renderData(); renderInbox(); if(data.showWeekOverview !== false) renderWeekOverview(); }
+function refreshAll(){ renderToday(); renderAll(); renderLongPlans(); renderTimetable(); renderReview(); renderData(); renderInbox(); if(data.showWeekOverview !== false) renderWeekOverview(); }
 
 /* ============ 复盘（周报 / 课前课后 check） ============ */
 /* 某一周（默认当前周）的周一到周日。周次与日期的对应关系挂在锚点上，
@@ -5828,6 +6385,10 @@ function mergeData(local, incoming){
     showCheck: local.showCheck,
     classNotes: (local.classNotes || []).map(function(n){ return Object.assign({}, n); }),
     inbox: (local.inbox || []).map(function(x){ return {id:x.id, task:x.task, createdAt:x.createdAt}; }),
+    longPlans: (local.longPlans || []).map(function(x){
+      return {id:x.id, name:x.name, icon:x.icon, groupDays:x.groupDays, groups:x.groups, perDay:lpPer(x), target:x.target,
+        startDate:x.startDate, marks:Object.assign({}, x.marks || {}), createdAt:x.createdAt, updatedAt:x.updatedAt};
+    }),
     skips: (local.skips || []).map(function(s){ return {id:s.id, courseId:s.courseId, date:s.date, periods:s.periods.slice(), t:(s.t ? s.t.slice() : null)}; })
   };
 
@@ -5888,6 +6449,43 @@ function mergeData(local, incoming){
     var i = ibIdx[x.id];
     if(i == null){ merged.inbox.push({id:x.id, task:x.task, createdAt:x.createdAt}); ibIdx[x.id] = merged.inbox.length - 1; }
     else if((x.createdAt || 0) > (merged.inbox[i].createdAt || 0)){ merged.inbox[i] = {id:x.id, task:x.task, createdAt:x.createdAt}; }
+  });
+
+  // 长计划按 id 合并：设置以较新的为准，打卡记录取并集（两边打过的都算）
+  var lpIdx = {};
+  merged.longPlans.forEach(function(x, i){ lpIdx[x.id] = i; });
+  (incoming.longPlans || []).forEach(function(x){
+    var i = lpIdx[x.id];
+    if(i == null){
+      merged.longPlans.push({id:x.id, name:x.name, icon:x.icon, groupDays:x.groupDays, groups:x.groups,
+        perDay:x.perDay, target:x.target, startDate:x.startDate, marks:Object.assign({}, x.marks || {}),
+        createdAt:x.createdAt, updatedAt:x.updatedAt});
+      lpIdx[x.id] = merged.longPlans.length - 1;
+      return;
+    }
+    var a = merged.longPlans[i];
+    /* 打卡是「打了几次」，两边合并要取多的那次，不能直接覆盖 */
+    var marks = {};
+    [a.marks || {}, x.marks || {}].forEach(function(src){
+      Object.keys(src).forEach(function(k){
+        var v = Number(src[k]) > 100 ? 1 : Number(src[k]) || 0;
+        if(v > (marks[k] || 0)) marks[k] = v;
+      });
+    });
+    var useNew = (x.updatedAt || 0) > (a.updatedAt || 0);
+    merged.longPlans[i] = {
+      id: a.id,
+      name: useNew ? x.name : a.name,
+      icon: useNew ? x.icon : a.icon,
+      groupDays: useNew ? x.groupDays : a.groupDays,
+      groups: useNew ? x.groups : a.groups,
+      perDay: useNew ? (x.perDay || 1) : (a.perDay || 1),
+      target: useNew ? x.target : a.target,
+      startDate: useNew ? x.startDate : a.startDate,
+      marks: marks,
+      createdAt: a.createdAt || x.createdAt,
+      updatedAt: Math.max(a.updatedAt || 0, x.updatedAt || 0)
+    };
   });
 
   return merged;
@@ -5953,7 +6551,7 @@ function onSyncAction(){
 }
 
 /* ============ 应用更新 ============ */
-var APP_VERSION_NAME = "2.4.17";
+var APP_VERSION_NAME = "2.4.21";
 
 function isInApp(){
   return typeof window.AndroidBridge !== "undefined" && window.AndroidBridge != null;
@@ -6167,6 +6765,42 @@ var TUTORIAL_CARDS = [
 ];
 var tutShowAll = false;
 var UPDATE_CARDS = {
+  "2.4.21": [
+    {id:"upd-2421-1", kind:"feat", icon:"🌗", title:"一天能打几次卡了", points:[
+      "新建长计划多了一个「每天几次」：早中晚各背 20 个单词就填 3，一天三顿药填 3，喝水八杯也能填，最多 6 次。",
+      "格子里按次数分段，点一下涨一段、从下往上填；打满了整格变实心。分几次打完一眼就能看出来，不用另外记。",
+      "点满之后再点一下是清空这天，手滑多点一下可以原地撤回；过去的日子照样能补，补的时候提示会写「补卡」。",
+      "卡片底部多了「今天 +1」：懒得翻格子时点一下就补一次，打满后按钮变成「今天满了」。",
+      "达标按累计次数算：每组 10 天 × 每天 3 次 = 30 次，打满 24 次这组就算过；某天少一次，可以在别的日子补回来。"
+    ]}
+  ],
+  "2.4.20": [
+    {id:"upd-2420-1", kind:"feat", icon:"🪗", title:"长计划可以收起来了", points:[
+      "点卡片标题（或右上角小箭头），这张表就折成「名称 + 达标进度」两行，再点一下展开。",
+      "标题行右侧「收起」把整个长计划折成一行摘要：几个计划、达标几组、今天还剩几个没打。全部计划立刻回到眼前。",
+      "折叠状态记在本机：收起一次，下次打开还是收着的；新建或改完设置会自动展开，方便你立刻打卡。"
+    ]}
+  ],
+  "2.4.19": [
+    {id:"upd-2419-1", kind:"fix", icon:"⌨️", title:"「每组几次算达标」现在打得进去了", points:[
+      "之前这个框边打边把自己改回去：想填 12，刚按下 1 就被收成 1，再按 2 又变成上限，最后只剩 1 或 7 这种数字。",
+      "现在打字时只算不给改，离开输入框才收口：填 0、填空、填超过每组天数，会被拉回合理值并当场告诉你上限几次。",
+      "每组天数和组数也一样，先把数字打完再校正，不会打一半被截断。"
+    ]}
+  ],
+  "2.4.18": [
+    {id:"upd-2418-1", kind:"feat", icon:"🎯", title:"100 天这种事，交给一张表", points:[
+      "「全部」页顶部多了「长计划」：每组一行，格子数就是每组天数，一共几组你自己填。",
+      "点今天的格子就打卡，格子里盖上你选的那枚章；以前漏掉的能补，未来的格子点不动。",
+      "每组打满几次算达标由你定：10 天里打 8 次就算这组过了，组号变 ✓、进度条往前走。",
+      "100 天跑步就是 10 组 × 每组 10 天，一屏看完，今天该不该动一眼就知道。"
+    ]},
+    {id:"upd-2418-2", kind:"feat", icon:"🏃", title:"十六枚章，自己挑", points:[
+      "跑步、阅读、健身、冥想、喝水、早睡、吃菜、练琴、写作、背单词、早起、画画、遛狗、项目、整理、习惯。",
+      "每个长计划挑一枚；打卡时格子会弹一下，把这枚章盖上去。",
+      "右上角「⋯」随时改名字、图标、每组天数、组数和达标次数；改小了范围，超出的打卡会提示清掉。"
+    ]}
+  ],
   "2.4.17": [
     {id:"upd-2417-1", kind:"feat", icon:"⚡", title:"先记名字，稍后再排时间", points:[
       "右下角多了「待分类」：点开写个任务名、回车就记下，不用填日期，也不用挑时段。",
@@ -6796,7 +7430,7 @@ function switchTab(name){
   var panels = document.querySelectorAll(".panel");
   for(var j=0;j<panels.length;j++){ panels[j].classList.toggle("active", panels[j].id === "tab-" + name); }
   if(name === "today") renderToday();
-  if(name === "all") renderAll();
+  if(name === "all"){ renderAll(); renderLongPlans(); }
   if(name === "timetable") renderTimetable();
   if(name === "review") renderReview();
   if(name === "data") renderData();
@@ -6882,6 +7516,59 @@ function init(){
   document.getElementById("btn-jump-today").addEventListener("click", jumpToTodayPlans);
   document.getElementById("btn-add-plan-today").addEventListener("click", function(){ openPlanSheet(null, viewDate); });
   document.getElementById("btn-add-plan-all").addEventListener("click", function(){ openPlanSheet(null, todayStr()); });
+
+  var lpBox = document.getElementById("long-plans");
+  if(lpBox){
+    lpBox.addEventListener("click", function(e){
+      var cell = e.target.closest(".lp-cell");
+      if(cell){ lpTap(cell.getAttribute("data-lp"), cell.getAttribute("data-i")); return; }
+      var bump = e.target.closest("[data-lp-bump]");
+      if(bump){ lpBumpToday(bump.getAttribute("data-lp-bump")); return; }
+      var ed = e.target.closest("[data-lp-edit]");
+      if(ed){ openLpSheet(lpFind(ed.getAttribute("data-lp-edit"))); return; }
+      var fd = e.target.closest("[data-lp-fold]");
+      if(fd){ lpToggleCard(fd.getAttribute("data-lp-fold")); return; }
+      if(e.target.closest("#btn-lp-sec") || e.target.closest("[data-lp-expand]")){ lpToggleSec(); return; }
+      if(e.target.closest("#btn-lp-new")){ openLpSheet(null); return; }
+      var head = e.target.closest(".lp-head");
+      if(head){
+        var card = head.closest(".lp-card");
+        if(card) lpToggleCard(card.getAttribute("data-lpcard"));
+      }
+    });
+  }
+  document.getElementById("lp-icons").addEventListener("click", function(e){
+    var b = e.target.closest("[data-lp-icon]");
+    if(!b) return;
+    lpPickedIcon = b.getAttribute("data-lp-icon");
+    renderLpIcons();
+  });
+  document.getElementById("btn-lp-cancel").addEventListener("click", closeLpSheet);
+  document.getElementById("btn-lp-cancel2").addEventListener("click", closeLpSheet);
+  document.getElementById("lp-backdrop").addEventListener("click", closeLpSheet);
+  document.getElementById("btn-lp-save").addEventListener("click", saveLpForm);
+  document.getElementById("btn-lp-delete").addEventListener("click", deleteLp);
+  ["lp-group-days", "lp-groups", "lp-per-day"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener("input", function(){
+      /* 没手动改过达标次数时，每天几次一变，达标次数自动跟着变成「天数 × 每天次数」 */
+      if(!lpTargetTouched){
+        var tEl = document.getElementById("lp-target");
+        if(tEl) tEl.value = lpEff().cap;
+      }
+      lpFormSync();
+    });
+    el.addEventListener("change", lpFormCommit);
+    el.addEventListener("blur", lpFormCommit);
+  });
+  ["lp-target", "lp-start"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener("input", function(){ if(id === "lp-target") lpTargetTouched = true; lpFormSync(); });
+    el.addEventListener("change", lpFormCommit);
+    el.addEventListener("blur", lpFormCommit);
+  });
 
   document.getElementById("btn-add-course").addEventListener("click", openCourseSheet);
   document.getElementById("btn-batch").addEventListener("click", openBatch);
