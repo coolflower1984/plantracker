@@ -10,7 +10,7 @@
 |---|---|
 | 落地页 | https://coolflower1984.github.io/plantracker/ |
 | 网页版 | https://coolflower1984.github.io/plantracker/web.html |
-| Android APK | https://coolflower1984.github.io/plantracker/plantracker-open-v2.4.22.apk |
+| Android APK | https://coolflower1984.github.io/plantracker/plantracker-open-v2.4.23.apk |
 | iOS（PWA） | https://coolflower1984.github.io/plantracker/ios.html |
 | 版本信息 | https://coolflower1984.github.io/plantracker/version.json |
 
@@ -22,21 +22,19 @@
 | `web.html` | 网页版主程序，单文件应用 |
 | `ios.html` | iOS PWA 版（Safari 添加到主屏幕） |
 | `ios-project.zip` | iOS Xcode 工程打包 |
-| `plantracker-open-v2.4.22.apk` | Android 安装包（公开版，versionCode 35） |
+| `plantracker-open-v2.4.23.apk` | Android 安装包（公开版，versionCode 36） |
 | `version.json` | 版本信息，App 启动时读取以判断是否有新版 |
 | `sw.js` / `manifest.webmanifest` / `icon-*.png` | PWA 资源 |
 
-## 当前版本 v2.4.22
+## 当前版本 v2.4.23
 
-- 「全部」页顶部新增「**备忘 · 没做的事**」，分两块：**DDL** 和**可以做的事**
-- DDL 只填截止日，不排什么时候做完。离开截止还有 **5 天**时自动出现在今日页，**黄底**；剩不到 **2 天转红**，逾期更红；永远按先到期排
-- 今日页摘要下面多了「**记个 DDL**」「**记件事**」两个按钮，随手记不用先进列表
-- 「可以做的事」没有时间：可以建**文件夹**（一层）分类，可以打**标签**，可以按创建时间 / 最近做过 / 文件夹三种方式排
-- 勾掉一件事会问你「然后呢」：**再做一次**（勾撤回、次数 +1，适合习惯类）或**存入已完成**（可撤回）
-- DDL 点完成会弹一句 Congratulations；计划的完成度改成 100%，它挂的 DDL 会自动消失
-- 计划里勾了「DDL 提醒」的，自动并进 DDL 列表和今日那个框，按先到期排，不用重复记
-- **提醒修复**：没排时段的计划不再把 DDL 提醒一起丢掉；安卓改用精确闹钟、开机和升级后自动挂回闹钟；「数据」页能看提醒状态并发一条测试通知当场验证
-- 长计划：一天打多次（每天几次）、分段填充、「今天 +1」、折叠，全部保留
+- 计划里带出来的 DDL 右边多了「**溯源**」：点一下直接落回这条计划——就是那个时段、那个任务，不用翻列表找
+- 落下去就是「**填写进度**」：填到 **100%** 保存，这条 DDL 立刻从 DDL 列表和今日框里消失；只做了一半就照实填，DDL 留着继续提醒
+- 今日框里也能点：整行或右边的「溯源」都行；左边的小标写着这条来自**哪个计划的哪一天**
+- 计划还排在未来时不硬填，先跳到「**计划操作**」让你看看要不要改期，免得把没到的时段提前结掉
+- 顺带修了填写进度里的一句提示：没写计划时长的计划，不再误报「完成度已 100%」
+
+上一版（2.4.22）的备忘仍然在：「全部」页顶部的**备忘 · 没做的事**（DDL + 可以做的事，文件夹 / 标签 / 再做一次），DDL 剩 5 天进今日页、2 天内转红；提醒修复（精确闹钟、开机恢复、测试提醒）也都在。
 
 ## 更新流程
 

@@ -885,6 +885,15 @@ body.wg-dragging{-webkit-user-select:none;user-select:none;}
 .mi-times{font-size:10px; color:#0f766e; background:#ccfbf1; padding:1.5px 6px; border-radius:999px; font-weight:700;}
 .mi-menu{flex:0 0 auto; width:26px; height:26px; border:none; background:transparent; color:#94a3b8;
   font-size:17px; line-height:1; padding:0; margin-top:-2px;}
+/* 来自计划的 DDL：左边一个「从哪儿来」的小标，右边一个「溯源」按钮 */
+.memo-item.from-plan{box-shadow:inset 3px 0 0 #c7d2fe;}
+.mi-link{flex:0 0 auto; width:22px; height:22px; margin-top:1px; border-radius:7px; background:#eef2ff;
+  color:#4f46e5; font-size:13px; font-weight:700; line-height:22px; text-align:center;}
+.mi-trace{flex:0 0 auto; border:1px solid #c7d2fe; background:#eef2ff; color:#4338ca; font-size:11px;
+  font-weight:700; padding:4px 9px; border-radius:999px; line-height:1.2; margin-top:-1px; white-space:nowrap;}
+.mi-trace:active{background:#dbeafe;}
+/* 从 DDL 溯源进来时，填写进度上方的那句说明 */
+.ddl-src-hint{background:#eef2ff; color:#3730a3; border-radius:10px; padding:9px 11px; margin-bottom:12px;}
 .memo-empty{background:var(--card); border:1px dashed #d7dee8; border-radius:12px; padding:16px 14px;
   font-size:12px; color:var(--muted); line-height:1.7;}
 
@@ -1664,6 +1673,7 @@ body.kb-open .sheet{ max-height:calc(var(--vvh, 100vh) * .78); }
   </div>
   <div class="sheet-body">
     <div class="check-course" id="fill-info"></div>
+    <div class="hint ddl-src-hint" id="fill-ddl-hint" style="display:none;"></div>
     <div class="form-row">
       <label><span id="fill-comp-label">完成度</span>：<span id="fill-comp-val">0%</span></label>
       <input type="range" id="fill-comp" min="0" max="100" step="5" value="0">
@@ -2960,6 +2970,7 @@ function planDdlEntries(){
     var m = String(p.ddlAt).match(/^(\d{4})-(\d{2})-(\d{2})/);
     if(!m) return;
     out.push({id: "plan:" + p.id, planId: p.id, title: p.task, due: m[1] + "-" + m[2] + "-" + m[3],
+      planDate: p.date, planWhen: (p.periods && p.periods.length) ? "第 " + periodsStr(p.periods) + " 节" : "课表外",
       folderId: null, done: false, doneAt: null, createdAt: Number(p.createdAt) || 0, updatedAt: 0});
   });
   return out;
@@ -2993,17 +3004,28 @@ function ddlSoon(){
 function ddlRowHTML(it){
   var left = ddlLeft(it.due), tone = ddlTone(left);
   var isPlan = !!it.planId;
-  var cls = "memo-item" + (tone ? " " + tone : "") + (it.done ? " done" : "");
+  var cls = "memo-item" + (tone ? " " + tone : "") + (it.done ? " done" : "") + (isPlan ? " from-plan" : "");
   var tags = "";
   if(it.folderId && memoFolderName(it.folderId)) tags += '<span class="mi-tag">' + esc(memoFolderName(it.folderId)) + '</span>';
-  return '<div class="' + cls + '" data-ddl="' + esc(it.id) + '">' +
-    '<button type="button" class="mi-check' + (it.done ? " on" : "") + '" data-ddl-tick="' + esc(it.id) +
-      '" aria-label="标记完成">✓</button>' +
+  var src = "";
+  if(isPlan){
+    src = "来自计划" + (it.planDate ? " · " + String(it.planDate).slice(5).replace("-", "/") : "") +
+          (it.planWhen ? " " + it.planWhen : "");
+  }
+  return '<div class="' + cls + '" data-ddl="' + esc(it.id) + '"' +
+      (isPlan ? ' data-ddl-trace="' + esc(it.id) + '"' : "") + '>' +
+    (isPlan
+      ? '<span class="mi-link" aria-hidden="true">↳</span>'
+      : '<button type="button" class="mi-check' + (it.done ? " on" : "") + '" data-ddl-tick="' + esc(it.id) +
+        '" aria-label="标记完成">✓</button>') +
     '<div class="mi-main"><div class="mi-title">' + esc(it.title) + '</div>' +
       '<div class="mi-meta"><span class="mi-due ' + tone + '">' + it.due.slice(5).replace("-", "/") + " · " +
         ddlLeftText(it.due) + '</span>' + tags +
-        (isPlan ? '<span class="mi-src">来自计划</span>' : "") + '</div></div>' +
-    (isPlan ? "" : '<button type="button" class="mi-menu" data-ddl-edit="' + esc(it.id) + '" aria-label="编辑">⋯</button>') +
+        (isPlan ? '<span class="mi-src">' + esc(src) + '</span>' : "") + '</div></div>' +
+    (isPlan
+      ? '<button type="button" class="mi-trace" data-ddl-trace="' + esc(it.id) +
+        '" aria-label="回到来源计划补填进度">溯源</button>'
+      : '<button type="button" class="mi-menu" data-ddl-edit="' + esc(it.id) + '" aria-label="编辑">⋯</button>') +
   '</div>';
 }
 function todoRowHTML(it){
@@ -3166,12 +3188,27 @@ window.addEventListener("popstate", function(){
 });
 
 /* ---------- 勾选 ---------- */
-function tickDdl(id){
-  if(id.indexOf("plan:") === 0){
-    var pid = id.slice(5), p = data.plans.filter(function(x){ return x.id === pid; })[0];
-    toast(p ? "这条跟着计划走：把「" + p.task + "」的完成度改成 100%，它就不在这儿了" : "这条来自计划");
+/* 来自计划的 DDL：直接跳回那个计划去补填进度，填到 100% 它自己就消失了 */
+function traceDdl(id){
+  var sid = String(id == null ? "" : id);
+  if(sid.indexOf("plan:") !== 0) return;
+  var pid = sid.slice(5);
+  var p = findPlanById(pid);
+  if(!p){ toast("这条 DDL 对应的计划已经不在了"); return; }
+  /* 从备忘页点进来的：先把全屏页收掉，弹层才盖得住 */
+  closeMemoSheet();
+  var pg = document.getElementById("memo-page");
+  if(pg && pg.classList.contains("open")) closeMemo();
+  /* 计划还排在未来：现在填进度会把那个时段提前结掉，先让人看一眼要不要改期 */
+  if(p.date && p.date > todayStr()){
+    toast("这个计划排在 " + String(p.date).slice(5).replace("-", "/") + "，还没到，先看看要不要改");
+    openPlanAction(pid);
     return;
   }
+  openFillSheet(pid, true);
+}
+function tickDdl(id){
+  if(id.indexOf("plan:") === 0){ traceDdl(id); return; }
   var it = memoFind("ddl", id);
   if(!it) return;
   if(it.done){
@@ -3373,8 +3410,9 @@ function initMemo(){
 
   /* 备忘页内所有点击走委托，列表重绘后不用重绑 */
   $("memo-page").addEventListener("click", function(e){
-    var t = e.target.closest("[data-ddl-tick],[data-ddl-edit],[data-todo-tick],[data-todo-edit],[data-mfold],#memo-sort-btn,#memo-done-toggle,#memo-todo-done-toggle");
+    var t = e.target.closest("[data-ddl-trace],[data-ddl-tick],[data-ddl-edit],[data-todo-tick],[data-todo-edit],[data-mfold],#memo-sort-btn,#memo-done-toggle,#memo-todo-done-toggle");
     if(!t) return;
+    if(t.hasAttribute("data-ddl-trace")){ traceDdl(t.getAttribute("data-ddl-trace")); return; }
     if(t.hasAttribute("data-ddl-tick")){ tickDdl(t.getAttribute("data-ddl-tick")); return; }
     if(t.hasAttribute("data-ddl-edit")){ openMemoSheet("ddl", t.getAttribute("data-ddl-edit")); return; }
     if(t.hasAttribute("data-todo-tick")){
@@ -3393,9 +3431,10 @@ function initMemo(){
   });
   /* 今日框里的勾也能直接点 */
   $("ddl-box").addEventListener("click", function(e){
-    var t = e.target.closest("[data-ddl-tick],#ddb-more");
+    var t = e.target.closest("[data-ddl-trace],[data-ddl-tick],#ddb-more");
     if(!t) return;
     if(t.id === "ddb-more"){ openMemo(); return; }
+    if(t.hasAttribute("data-ddl-trace")){ traceDdl(t.getAttribute("data-ddl-trace")); return; }
     if(t.hasAttribute("data-ddl-tick")) tickDdl(t.getAttribute("data-ddl-tick"));
   });
 
@@ -7512,7 +7551,7 @@ function onSyncAction(){
 }
 
 /* ============ 应用更新 ============ */
-var APP_VERSION_NAME = "2.4.22";
+var APP_VERSION_NAME = "2.4.23";
 
 function isInApp(){
   return typeof window.AndroidBridge !== "undefined" && window.AndroidBridge != null;
@@ -7726,6 +7765,15 @@ var TUTORIAL_CARDS = [
 ];
 var tutShowAll = false;
 var UPDATE_CARDS = {
+  "2.4.23": [
+    {id:"upd-2423-1", kind:"feat", icon:"↳", title:"忘了 check 的 DDL，能顺着线找回去了", points:[
+      "计划里带出来的 DDL，右边多了一个「溯源」：点它直接落回这条计划，就是这个时段、这个任务。",
+      "落下去就是「填写进度」那一页，填多少当场记下；填到 100% 保存，这条 DDL 立刻从列表和今日框里消失。",
+      "只做了一半就照实填，DDL 留着继续提醒你——不会因为点了一下就被糊弄过去。",
+      "今日框里也能点：整行、右边的「溯源」都行，不用先绕进列表。左边小标写着这条是从哪个计划的哪一天来的。",
+      "计划还排在未来的时候不硬填：先跳到「计划操作」，让你看看要不要改期，免得把没到的时段提前结掉。"
+    ]}
+  ],
   "2.4.22": [
     {id:"upd-2422-1", kind:"feat", icon:"▤", title:"没做的事，单开一间屋子", points:[
       "「全部」页顶部多了「备忘 · 没做的事」，里面分两块：DDL，和「可以做的事」。",
@@ -8929,7 +8977,7 @@ function closePlanAction(){
   document.getElementById("pa-backdrop").classList.remove("open");
   paPlanId = null;
 }
-function openFillSheet(id){
+function openFillSheet(id, fromDdl){
   var p = findPlanById(id); if(!p) return;
   fillPlanId = id;
   var isCarry = p.partCompletion != null;
@@ -8937,6 +8985,17 @@ function openFillSheet(id){
   var comp = clampPct(p.completion);
   var part = isCarry ? clampPct(p.partCompletion) : comp;
   document.getElementById("fill-info").textContent = "📝 " + p.task + " · " + p.date + " " + planLabel(p);
+  var dh = document.getElementById("fill-ddl-hint");
+  if(dh){
+    if(fromDdl){
+      dh.style.display = "";
+      dh.innerHTML = "这条 DDL 来自计划「" + esc(p.task) + "」。填到 <b>100%</b> 保存，它就从 DDL 里消失；" +
+        "只做了一部分就照实填，DDL 还留着提醒你。";
+    } else {
+      dh.style.display = "none";
+      dh.innerHTML = "";
+    }
+  }
   document.getElementById("fill-comp-label").textContent = isCarry ? "总完成度" : "完成度";
   document.getElementById("fill-comp").value = comp;
   document.getElementById("fill-comp-val").textContent = comp + "%";
@@ -9008,7 +9067,10 @@ function updateFillRemainHint(){
                      : clampPct(document.getElementById("fill-comp").value);
   var estMin = Number(p.estMin) || 0;
   var rem = estRemainFor(estMin, comp, occupied);
-  if(occupied){
+  if(estMin <= 0){
+    /* 没填时长的计划（导入的、老的）估不出分钟数，别硬说「已完成 100%」 */
+    el.innerHTML = "这段没写计划时长，顺延估不出分钟数；完成度照实填，保存后照样算进度。";
+  } else if(occupied){
     el.innerHTML = "被占用：顺延时保持本段计划时长 <b>" + estMin + " 分钟</b>，完成度仍照实记录。";
   } else if(rem <= 0){
     el.innerHTML = "完成度已 100%，本段不需要顺延。";
