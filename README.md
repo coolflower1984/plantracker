@@ -10,7 +10,7 @@
 |---|---|
 | 落地页 | https://coolflower1984.github.io/plantracker/ |
 | 网页版 | https://coolflower1984.github.io/plantracker/web.html |
-| Android APK | https://coolflower1984.github.io/plantracker/plantracker-open-v2.4.23.apk |
+| Android APK | https://coolflower1984.github.io/plantracker/plantracker-open-v2.4.24.apk |
 | iOS（PWA） | https://coolflower1984.github.io/plantracker/ios.html |
 | 版本信息 | https://coolflower1984.github.io/plantracker/version.json |
 
@@ -22,19 +22,20 @@
 | `web.html` | 网页版主程序，单文件应用 |
 | `ios.html` | iOS PWA 版（Safari 添加到主屏幕） |
 | `ios-project.zip` | iOS Xcode 工程打包 |
-| `plantracker-open-v2.4.23.apk` | Android 安装包（公开版，versionCode 36） |
+| `plantracker-open-v2.4.24.apk` | Android 安装包（公开版，versionCode 37） |
 | `version.json` | 版本信息，App 启动时读取以判断是否有新版 |
 | `sw.js` / `manifest.webmanifest` / `icon-*.png` | PWA 资源 |
 
-## 当前版本 v2.4.23
+## 当前版本 v2.4.24
 
-- 计划里带出来的 DDL 右边多了「**溯源**」：点一下直接落回这条计划——就是那个时段、那个任务，不用翻列表找
-- 落下去就是「**填写进度**」：填到 **100%** 保存，这条 DDL 立刻从 DDL 列表和今日框里消失；只做了一半就照实填，DDL 留着继续提醒
-- 今日框里也能点：整行或右边的「溯源」都行；左边的小标写着这条来自**哪个计划的哪一天**
-- 计划还排在未来时不硬填，先跳到「**计划操作**」让你看看要不要改期，免得把没到的时段提前结掉
-- 顺带修了填写进度里的一句提示：没写计划时长的计划，不再误报「完成度已 100%」
+- **文件夹能改名、也能删**：「可以做的事」那排右边多了「管理文件夹」。点名字直接改，重名会拦住；删文件夹不删条目，它们退成「**未分类**」，删之前会告诉你有几条在里面
+- **每条 DDL 都能改**：行尾的「⋯」换成写着「**改**」的按钮，点开改标题、截止日、文件夹
+- **来自计划的 DDL 也能改**：点「改」只动截止时间，名字仍跟着计划走，改完计划里的提醒一起变
+- **勾选框回来了**：计划带出来的 DDL 左边重新有勾，勾一下只是「不要这条提醒」，计划本身和完成度都不动
+- 勾选框、改、溯源**各管各的**：只有点「**溯源**」才会跳到那条计划补填进度，点行里其他地方不会再跑走
+- 顺手修了个老 bug：确认框的层级低于弹层，在备忘里点删除时它会藏在下面看不见
 
-上一版（2.4.22）的备忘仍然在：「全部」页顶部的**备忘 · 没做的事**（DDL + 可以做的事，文件夹 / 标签 / 再做一次），DDL 剩 5 天进今日页、2 天内转红；提醒修复（精确闹钟、开机恢复、测试提醒）也都在。
+上一版（2.4.23）的溯源仍然在：从计划带出的 DDL 点「溯源」直接落到那条计划，填到 100% 保存就从列表和今日框消失；计划还排在未来时先跳「计划操作」，不硬填。
 
 ## 更新流程
 

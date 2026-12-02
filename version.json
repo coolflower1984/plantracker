@@ -1,11 +1,11 @@
 {
-  "versionCode": 36,
-  "versionName": "2.4.23",
-  "apkUrl": "https://coolflower1984.github.io/plantracker/plantracker-open-v2.4.23.apk",
-  "iosVersion": "2.4.23",
+  "versionCode": 37,
+  "versionName": "2.4.24",
+  "apkUrl": "https://coolflower1984.github.io/plantracker/plantracker-open-v2.4.24.apk",
+  "iosVersion": "2.4.24",
   "iosUrl": "https://coolflower1984.github.io/plantracker/ios.html",
   "iosInstall": "Safari 打开 → 分享 → 添加到主屏幕（PWA，无需越狱/无需签名）",
   "webUrl": "https://coolflower1984.github.io/plantracker/web.html",
-  "notes": "计划里带出来的 DDL 右边多了一个「溯源」：点它直接落回这条计划——就是那个时段、那个任务，不用翻列表找。落下去就是「填写进度」，填到 100% 保存，这条 DDL 立刻从列表和今日框里消失；只做了一半就照实填，DDL 留着继续提醒你。今日框里也能点：整行或右边的「溯源」都行，左边的小标写着这条来自哪个计划的哪一天。计划还排在未来时不硬填，先跳到「计划操作」让你看看要不要改期。顺带修了填写进度里的一句提示：没写计划时长的，不再误报「完成度已 100%」。公开版不带任何人的内置课表，导入自己的 Excel 即可开始。",
+  "notes": "文件夹现在能改名、也能删：「可以做的事」那排右边多了「管理文件夹」，点名字直接改，重名会拦住；删文件夹不会删里面的条目，它们退成「未分类」。每条 DDL 右边都能「改」：标题、截止日、文件夹都能动；来自计划的 DDL 只改截止时间，名字仍跟着计划走。计划 DDL 左边的勾选框回来了：勾一下只是不要这条提醒，计划和完成度都不动。勾选框、改、溯源各管各的，只有点「溯源」才跳转。顺手修了确认框被弹层盖住的老问题。公开版不带任何人的内置课表，导入自己的 Excel 即可开始。",
   "minVersion": "2.2.6"
 }
