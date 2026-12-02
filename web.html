@@ -835,6 +835,151 @@ body.wg-dragging{-webkit-user-select:none;user-select:none;}
   border:1px solid #bfdbfe; color:#1e40af; font-size:12px; line-height:1.65;}
 .lp-summary b{font-weight:800;}
 .lp-summary.warn{background:#fffbeb; border-color:#fde68a; color:#b45309;}
+
+/* ============ 备忘：DDL + 可以做的事 ============ */
+/* 全屏页，从右滑入；内部自己滚动，不跟 body 抢 */
+.memo-page{position:fixed; inset:0; z-index:60; background:var(--bg); display:flex; flex-direction:column;
+  transform:translateX(101%); transition:transform .26s cubic-bezier(.25,.9,.3,1); visibility:hidden;}
+.memo-page.open{transform:translateX(0); visibility:visible;}
+.memo-bar{flex:0 0 auto; display:flex; align-items:center; gap:10px; background:var(--primary); color:#fff;
+  padding:calc(9px + var(--safe-t)) 12px 10px;}
+.memo-bar b{flex:1 1 auto; font-size:17px; font-weight:800; letter-spacing:.4px;}
+.memo-bar .mb-btn{flex:0 0 auto; width:34px; height:34px; border:none; border-radius:10px;
+  background:rgba(255,255,255,.16); color:#fff; font-size:18px; line-height:1; display:flex;
+  align-items:center; justify-content:center; padding:0;}
+.memo-bar .mb-btn:active{background:rgba(255,255,255,.3);}
+.memo-body{flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:12px 12px calc(24px + var(--safe-b));}
+
+.memo-sec{margin-bottom:18px;}
+.memo-sec-hd{display:flex; align-items:baseline; gap:8px; margin:0 2px 9px;}
+.memo-sec-hd b{font-size:14px; font-weight:800; letter-spacing:.3px;}
+.memo-sec-hd em{flex:1 1 auto; min-width:0; font-style:normal; font-size:10.5px; color:var(--muted);}
+.memo-sec-hd button{flex:0 0 auto; border:none; background:#e8effc; color:#1d4ed8; font-size:11px;
+  font-weight:700; padding:5px 11px; border-radius:999px; line-height:1.2;}
+
+/* DDL 行 */
+.memo-item{display:flex; align-items:flex-start; gap:9px; background:var(--card); border:1px solid var(--line);
+  border-radius:12px; padding:11px 11px 11px 9px; margin-bottom:8px; position:relative;}
+.memo-item.urgent{border-color:#fca5a5; background:#fef2f2;}
+.memo-item.warn{border-color:#fcd34d; background:#fffbeb;}
+.memo-item.done{opacity:.55; background:#f8fafc;}
+.memo-item.done .mi-title{text-decoration:line-through; color:#94a3b8;}
+.mi-check{flex:0 0 auto; width:22px; height:22px; border-radius:7px; border:1.8px solid #cbd5e1;
+  background:#fff; padding:0; margin-top:1px; display:flex; align-items:center; justify-content:center;
+  font-size:12px; color:transparent; line-height:1;}
+.mi-check.on{background:var(--green); border-color:var(--green); color:#fff;}
+.memo-item.urgent .mi-check{border-color:#f87171;}
+.memo-item.warn .mi-check{border-color:#f59e0b;}
+.mi-main{flex:1 1 auto; min-width:0;}
+.mi-title{font-size:13.5px; font-weight:600; line-height:1.45; word-break:break-word;}
+.mi-meta{display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:4px;}
+.mi-due{font-size:10.5px; font-weight:700; color:#64748b; padding:1.5px 7px; border-radius:999px; background:#f1f5f9;}
+.mi-due.warn{background:#fef3c7; color:#b45309;}
+.mi-due.urgent{background:#fee2e2; color:#b91c1c;}
+.mi-src{font-size:10px; color:#94a3b8;}
+.mi-tag{font-size:10px; color:#475569; padding:1.5px 6px; border-radius:6px; background:#eef2f7;}
+.mi-times{font-size:10px; color:#0f766e; background:#ccfbf1; padding:1.5px 6px; border-radius:999px; font-weight:700;}
+.mi-menu{flex:0 0 auto; width:26px; height:26px; border:none; background:transparent; color:#94a3b8;
+  font-size:17px; line-height:1; padding:0; margin-top:-2px;}
+.memo-empty{background:var(--card); border:1px dashed #d7dee8; border-radius:12px; padding:16px 14px;
+  font-size:12px; color:var(--muted); line-height:1.7;}
+
+/* 文件夹筛选 + 排序 */
+.memo-filter{display:flex; gap:6px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:1px 1px 9px;}
+.memo-chip{flex:0 0 auto; border:1px solid var(--line); background:#fff; color:#475569; font-size:11.5px;
+  padding:5px 11px; border-radius:999px; line-height:1.3; white-space:nowrap;}
+.memo-chip.on{background:#1d4ed8; border-color:#1d4ed8; color:#fff; font-weight:700;}
+.memo-bar2{display:flex; align-items:center; gap:6px; margin-bottom:9px;}
+.memo-bar2 span{flex:1 1 auto; font-size:10.5px; color:var(--muted);}
+.memo-bar2 button{border:none; background:transparent; color:#1d4ed8; font-size:11px; font-weight:600; padding:2px 4px;}
+
+/* 今日页的 DDL 提醒框 */
+.ddl-box{border:1px solid #fcd34d; background:#fffbeb; border-radius:14px; padding:10px 10px 4px;
+  margin:10px 0 12px;}
+.ddl-box.urgent{border-color:#fca5a5; background:#fef2f2;}
+.ddl-box.hidden{display:none;}
+.ddb-hd{display:flex; align-items:center; gap:7px; padding:0 2px 8px;}
+.ddb-hd b{font-size:12.5px; font-weight:800; color:#92400e;}
+.ddl-box.urgent .ddb-hd b{color:#991b1b;}
+.ddb-hd em{flex:1 1 auto; min-width:0; font-style:normal; font-size:10.5px; color:#a16207;}
+.ddl-box.urgent .ddb-hd em{color:#b91c1c;}
+.ddb-hd .ddb-fold{border:none; background:rgba(255,255,255,.7); color:#a16207; width:24px; height:24px;
+  border-radius:7px; font-size:11px; line-height:1; padding:0;}
+.ddb-hd .ddb-more{border:none; background:transparent; color:#a16207; font-size:11px; font-weight:700; padding:2px 2px;}
+.ddl-box .memo-item{background:rgba(255,255,255,.82); border-color:rgba(0,0,0,.06); margin-bottom:7px;}
+.ddl-box.folded #ddb-list{display:none;}
+
+/* 备忘新建/编辑弹层 */
+/* 备忘页本身是 fixed z-index:60，弹层必须压在它上面，否则从备忘页点「新建」什么都看不见 */
+#memo-backdrop{z-index:61;}
+#memo-sheet{z-index:62;}
+#pick-backdrop{z-index:69;}
+.memo-type{display:flex; gap:8px; margin-bottom:14px;}
+.memo-type button{flex:1 1 0; border:1px solid var(--line); background:#fff; border-radius:11px;
+  padding:9px 0; font-size:12.5px; color:#475569; font-weight:600;}
+.memo-type button.on{border-color:#2563eb; background:#eff6ff; color:#1d4ed8; box-shadow:0 0 0 2px rgba(37,99,235,.12);}
+.memo-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:7px;}
+.memo-tag-in{display:flex; gap:6px; margin-top:7px;}
+.memo-tag-in input{flex:1 1 auto; min-width:0;}
+.memo-tag-in button{flex:0 0 auto; border:1px solid var(--line); background:#fff; border-radius:9px;
+  padding:0 12px; font-size:12px; color:#1d4ed8; font-weight:700;}
+.memo-tag{display:inline-flex; align-items:center; gap:5px; background:#eef2f7; color:#475569;
+  font-size:11.5px; padding:4px 8px; border-radius:8px;}
+.memo-tag i{font-style:normal; color:#94a3b8; font-size:13px; line-height:1;}
+.memo-fold-row{display:flex; gap:7px; overflow-x:auto; padding-bottom:2px;}
+.memo-fold-row .memo-chip{font-size:11.5px;}
+
+/* 勾选后弹出的两个选项 */
+.pick-sheet{position:fixed; left:0; right:0; bottom:0; z-index:70; background:#fff;
+  border-radius:18px 18px 0 0; padding:14px 14px calc(14px + var(--safe-b));
+  box-shadow:0 -8px 30px rgba(15,23,42,.18); transform:translateY(102%); transition:transform .24s ease;
+  visibility:hidden; max-width:480px; margin:0 auto;}
+.pick-sheet.open{transform:translateY(0); visibility:visible;}
+.pick-sheet .pk-t{font-size:13px; color:var(--muted); padding:0 4px 10px;}
+.pick-sheet .pk-t b{color:var(--text);}
+.pick-btn{display:flex; align-items:center; gap:11px; width:100%; border:1px solid var(--line);
+  background:#fff; border-radius:12px; padding:13px 13px; margin-bottom:8px; text-align:left;}
+.pick-btn .pk-ico{flex:0 0 auto; width:34px; height:34px; border-radius:10px; display:flex;
+  align-items:center; justify-content:center; font-size:16px;}
+.pick-btn b{display:block; font-size:13.5px; font-weight:700; line-height:1.4;}
+.pick-btn em{display:block; font-style:normal; font-size:10.5px; color:var(--muted); line-height:1.5; margin-top:1px;}
+.pick-btn.again .pk-ico{background:#ccfbf1; color:#0f766e; font-weight:800; font-size:19px;}
+.pick-btn.done .pk-ico{background:#dcfce7; color:#15803d; font-weight:800; font-size:18px;}
+.pick-cancel{width:100%; border:none; background:#f1f5f9; color:#475569; border-radius:12px;
+  padding:12px 0; font-size:13px; font-weight:600; margin-top:2px;}
+
+/* 全部页的备忘入口 */
+.memo-entry{display:flex; align-items:center; gap:11px; background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:12px 13px; margin-bottom:12px; width:100%; text-align:left;}
+.memo-entry .me-ico{flex:0 0 auto; width:38px; height:38px; border-radius:11px; background:#eef2ff;
+  display:flex; align-items:center; justify-content:center; font-size:19px;}
+.memo-entry .me-main{flex:1 1 auto; min-width:0;}
+.memo-entry b{display:block; font-size:13.5px; font-weight:700;}
+.memo-entry em{display:block; font-style:normal; font-size:10.5px; color:var(--muted); margin-top:2px; line-height:1.45;}
+.memo-entry .me-go{flex:0 0 auto; color:#cbd5e1; font-size:16px;}
+.memo-entry .me-badge{flex:0 0 auto; min-width:20px; height:20px; padding:0 6px; border-radius:999px;
+  background:#fee2e2; color:#b91c1c; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center;}
+
+/* 今日页的两条快捷记录入口 */
+.today-memo-row{display:flex; gap:8px; margin:2px 0 10px;}
+.today-memo-row button{flex:1 1 0; border:1px dashed #c7d2e3; background:#fff; color:#475569;
+  border-radius:11px; padding:8px 0; font-size:12px; font-weight:600; line-height:1.3;}
+.today-memo-row button:active{background:#f1f5f9; border-color:#94a3b8;}
+
+/* 完成后的庆祝 */
+.congrats{position:fixed; inset:0; z-index:90; background:rgba(15,23,42,.32); display:flex;
+  align-items:center; justify-content:center; padding:24px; opacity:0; pointer-events:none;
+  transition:opacity .2s ease;}
+.congrats.open{opacity:1; pointer-events:auto;}
+.cg-card{background:#fff; border-radius:18px; padding:22px 22px 18px; text-align:center;
+  box-shadow:0 18px 50px rgba(15,23,42,.24); max-width:300px; transform:scale(.94); transition:transform .22s cubic-bezier(.2,1.4,.4,1);}
+.congrats.open .cg-card{transform:scale(1);}
+.cg-emo{font-size:38px; line-height:1; margin-bottom:8px;}
+.cg-card b{display:block; font-size:17px; font-weight:800; letter-spacing:.3px;}
+.cg-card em{display:block; font-style:normal; font-size:12px; color:var(--muted); margin-top:6px; line-height:1.6;}
+.cg-card .cg-ok{margin-top:14px; width:100%; border:none; background:var(--primary); color:#fff;
+  border-radius:11px; padding:10px 0; font-size:13.5px; font-weight:700;}
 </style>
 </head>
 <body>
@@ -853,6 +998,19 @@ body.wg-dragging{-webkit-user-select:none;user-select:none;}
       <button class="btn-icon accent" id="btn-add-plan-today" aria-label="添加计划">＋</button>
     </div>
     <div class="summary" id="today-summary"></div>
+    <div class="today-memo-row" id="today-memo-row">
+      <button type="button" data-memo-new="ddl">＋ 记个 DDL</button>
+      <button type="button" data-memo-new="todo">＋ 记件事</button>
+    </div>
+    <div class="ddl-box hidden folded" id="ddl-box">
+      <div class="ddb-hd">
+        <b id="ddb-title">DDL 快到期</b>
+        <em id="ddb-hint"></em>
+        <button type="button" class="ddb-more" id="ddb-more">全部</button>
+        <button type="button" class="ddb-fold" id="ddb-fold" aria-label="展开或收起">▸</button>
+      </div>
+      <div id="ddb-list"></div>
+    </div>
     <div class="section-title" id="tl-title">时间轴（第 1–14 节）</div>
     <div id="offgrid-wrap" style="display:none">
       <div class="offgrid-hd">🕘 课表外安排 <span>按时间排序 · 不占节次</span></div>
@@ -872,6 +1030,15 @@ body.wg-dragging{-webkit-user-select:none;user-select:none;}
         <button class="btn-icon accent" id="btn-add-plan-all" aria-label="添加计划">＋</button>
       </div>
     </div>
+    <button type="button" class="memo-entry" id="memo-entry">
+      <span class="me-ico">▤</span>
+      <span class="me-main">
+        <b>备忘 · 没做的事</b>
+        <em id="memo-entry-sub">DDL 和「可以做的事」都放这儿</em>
+      </span>
+      <span class="me-badge" id="memo-entry-badge" style="display:none">0</span>
+      <span class="me-go">›</span>
+    </button>
     <div id="long-plans"></div>
     <div id="all-list"></div>
   </section>
@@ -951,6 +1118,14 @@ body.wg-dragging{-webkit-user-select:none;user-select:none;}
     </label>
     <div class="hint" style="margin-top:8px;">开启后会重建时间轴，已有课程与计划按时间自动对齐到新时段（09:00 前的内容会落空，需手动重排）。</div>
 
+    <div class="section-title">提醒</div>
+    <div class="note" id="remind-state"></div>
+    <div class="data-list">
+      <button class="data-btn" id="btn-test-remind">发一条测试提醒</button>
+      <button class="data-btn" id="btn-open-notify-settings" style="display:none">⚙️ 打开系统通知设置</button>
+    </div>
+    <div class="hint" style="margin-top:8px;">提醒按「开始前 5 分钟」「自定义 DDL」「结束后 15 分钟还没填进度」三条排。手机端由系统闹钟唤醒，关掉 App 也能收到；网页版只在页面开着时弹提示。</div>
+
     <div class="data-list">
       <button class="data-btn" id="btn-export-json">📦 导出 JSON 备份</button>
       <button class="data-btn" id="btn-export-csv">📊 导出 CSV（带 BOM）</button>
@@ -998,6 +1173,100 @@ body.wg-dragging{-webkit-user-select:none;user-select:none;}
     <button class="sheet-close" id="multi-close">✕</button>
   </div>
   <div class="sheet-body" id="multi-list"></div>
+</div>
+
+<!-- 备忘：DDL + 可以做的事 -->
+<div class="memo-page" id="memo-page">
+  <div class="memo-bar">
+    <button type="button" class="mb-btn" id="memo-back" aria-label="返回">‹</button>
+    <b>备忘</b>
+    <button type="button" class="mb-btn" id="memo-add" aria-label="新建">＋</button>
+  </div>
+  <div class="memo-body">
+    <div class="memo-sec">
+      <div class="memo-sec-hd">
+        <b>DDL</b><em>只记截止日，不安排什么时候做完</em>
+        <button type="button" id="memo-add-ddl">＋ 新建</button>
+      </div>
+      <div id="memo-ddl-list"></div>
+    </div>
+    <div class="memo-sec">
+      <div class="memo-sec-hd">
+        <b>可以做的事</b><em>没有时间，想到了就记一笔</em>
+        <button type="button" id="memo-add-todo">＋ 新建</button>
+      </div>
+      <div class="memo-filter" id="memo-folders"></div>
+      <div class="memo-bar2">
+        <span id="memo-todo-count"></span>
+        <button type="button" id="memo-sort-btn">按创建时间</button>
+      </div>
+      <div id="memo-todo-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 新建 / 编辑备忘 -->
+<div class="backdrop" id="memo-backdrop"></div>
+<div class="sheet" id="memo-sheet">
+  <div class="sheet-head">
+    <div class="sheet-title" id="memo-sheet-title">新建 DDL</div>
+    <button class="sheet-close" id="memo-sheet-close" aria-label="关闭">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="memo-type" id="memo-type">
+      <button type="button" data-mtype="ddl">DDL</button>
+      <button type="button" data-mtype="todo">可以做的事</button>
+    </div>
+    <div class="form-row">
+      <label id="memo-title-label">做什么 <span class="req">*</span></label>
+      <input type="text" id="memo-title" maxlength="80" placeholder="例如：交课程设计报告">
+    </div>
+    <div id="memo-due-wrap">
+      <div class="form-row">
+        <label>截止日期</label>
+        <input type="date" id="memo-due">
+        <div class="hint" id="memo-due-hint">只到日为止。截止前 5 天会出现在今日页，3–5 天标黄，2 天内标红。</div>
+      </div>
+    </div>
+    <div id="memo-tag-wrap" style="display:none">
+      <div class="form-row">
+        <label>标签（可选，最多 4 个）</label>
+        <div class="memo-tags" id="memo-tag-list"></div>
+        <div class="memo-tag-in">
+          <input type="text" id="memo-tag-input" maxlength="8" placeholder="比如：10 分钟、图书馆" enterkeyhint="done">
+          <button type="button" id="memo-tag-add">添加</button>
+        </div>
+      </div>
+    </div>
+    <div class="form-row">
+      <label>文件夹（可选）</label>
+      <div class="memo-fold-row" id="memo-folder-row"></div>
+      <div class="memo-tag-in" style="margin-top:8px;">
+        <input type="text" id="memo-folder-new" maxlength="10" placeholder="新建文件夹，比如：学习" enterkeyhint="done">
+        <button type="button" id="memo-folder-add">新建</button>
+      </div>
+    </div>
+    <div class="sheet-btns">
+      <button class="btn btn-ghost" id="memo-cancel2">取消</button>
+      <button class="btn btn-danger" id="memo-delete">删除</button>
+      <button class="btn btn-primary" id="memo-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 勾掉一项之后：再做一次 / 存入已完成 -->
+<div class="backdrop" id="pick-backdrop"></div>
+<div class="pick-sheet" id="pick-sheet">
+  <div class="pk-t">「<b id="pick-title"></b>」做完了，然后呢？</div>
+  <button type="button" class="pick-btn again" id="pick-again">
+    <span class="pk-ico again-ico">↻</span>
+    <span><b>再做一次</b><em>这件事以后还会做，打勾撤回、次数 +1</em></span>
+  </button>
+  <button type="button" class="pick-btn done" id="pick-done">
+    <span class="pk-ico done-ico">✓</span>
+    <span><b>存入已完成</b><em>暂时告一段落，放进已完成区，随时能撤回</em></span>
+  </button>
+  <button type="button" class="pick-cancel" id="pick-cancel">还没做完，先放回去</button>
 </div>
 
 <!-- 待分类：随手记一条，周总览里长按拖到格子上再排时间 -->
@@ -1584,6 +1853,62 @@ function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(
   return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
 }); }
 
+/* ============ 备忘：DDL + 可以做的事 ============
+   ddl   只记截止日期（到日不到点），不需要排什么时候做完
+   todos 没有时间，可以进文件夹、打标签；「再做一次」会累计次数 */
+function isDateStr(s){ return /^\d{4}-\d{2}-\d{2}$/.test(String(s || "")); }
+function normalizeMemo(m){
+  m = (m && typeof m === "object") ? m : {};
+  var folders = Array.isArray(m.folders) ? m.folders.filter(function(f){
+    return f && typeof f.name === "string" && f.name.trim();
+  }).slice(0, 40).map(function(f){
+    return {id: f.id || uid(), name: String(f.name).trim().slice(0, 10)};
+  }) : [];
+  var fmap = {};
+  folders.forEach(function(f){ fmap[f.id] = 1; });
+  var ddl = Array.isArray(m.ddl) ? m.ddl.filter(function(x){
+    return x && typeof x.title === "string" && x.title.trim();
+  }).slice(0, 300).map(function(x){
+    return {id: x.id || uid(), title: String(x.title).trim().slice(0, 80),
+      due: isDateStr(x.due) ? x.due : todayStr(),
+      folderId: fmap[x.folderId] ? x.folderId : null,
+      done: !!x.done, doneAt: Number(x.doneAt) || null,
+      createdAt: Number(x.createdAt) || Date.now(),
+      updatedAt: Number(x.updatedAt) || Number(x.createdAt) || Date.now()};
+  }) : [];
+  var todos = Array.isArray(m.todos) ? m.todos.filter(function(x){
+    return x && typeof x.title === "string" && x.title.trim();
+  }).slice(0, 500).map(function(x){
+    var tags = Array.isArray(x.tags) ? x.tags.filter(function(t){
+      return typeof t === "string" && t.trim();
+    }).slice(0, 4).map(function(t){ return String(t).trim().slice(0, 8); }) : [];
+    return {id: x.id || uid(), title: String(x.title).trim().slice(0, 80),
+      folderId: fmap[x.folderId] ? x.folderId : null, tags: tags,
+      times: Math.max(0, parseInt(x.times, 10) || 0),
+      lastDoneAt: Number(x.lastDoneAt) || null,
+      done: !!x.done, doneAt: Number(x.doneAt) || null,
+      createdAt: Number(x.createdAt) || Date.now(),
+      updatedAt: Number(x.updatedAt) || Number(x.createdAt) || Date.now()};
+  }) : [];
+  return {folders: folders, ddl: ddl, todos: todos};
+}
+function memoOf(){
+  if(!data.memo || typeof data.memo !== "object") data.memo = {folders:[], ddl:[], todos:[]};
+  if(!Array.isArray(data.memo.folders)) data.memo.folders = [];
+  if(!Array.isArray(data.memo.ddl)) data.memo.ddl = [];
+  if(!Array.isArray(data.memo.todos)) data.memo.todos = [];
+  return data.memo;
+}
+function memoFolders(){ return memoOf().folders; }
+function memoFolderName(id){ var f = memoFolders().filter(function(x){ return x.id === id; })[0]; return f ? f.name : ""; }
+function memoFind(kind, id){
+  var arr = kind === "ddl" ? memoOf().ddl : memoOf().todos;
+  for(var i = 0; i < arr.length; i++){ if(arr[i].id === id) return arr[i]; }
+  return null;
+}
+/* 距截止日还有几天：0 是今天，负数已过期 */
+function ddlLeft(due){ return Math.round((parseDate(due) - parseDate(todayStr())) / 86400000); }
+
 function normalize(d){
   if(!d || typeof d !== "object") d = {};
   var slotModeV = d.slotMode === "grad" ? "grad" : "school";
@@ -1710,7 +2035,9 @@ function normalize(d){
       marks: marks, createdAt: Number(x.createdAt) || Date.now(),
       updatedAt: Number(x.updatedAt) || Number(x.createdAt) || Date.now()};
   }) : [];
-  return {slots:slots, slotMode:slotModeV, courses:courses, plans:plans, currentWeek:currentWeek, weekAnchor:weekAnchor, weekBase:weekBase, checkins:checkins, weeklyReflections:weeklyReflections, showCheck:showCheck, showWeekOverview:showWeekOverview, classNotes:classNotes, skips:skips, cardState:cardState, inbox:inbox, longPlans:longPlans, semesterId:d.semesterId || null};
+  /* 备忘：ddl 只记截止日期；todos 是「可以做的事」，没有时间，可以进文件夹和打标签 */
+  var memo = normalizeMemo(d.memo);
+  return {slots:slots, slotMode:slotModeV, courses:courses, plans:plans, currentWeek:currentWeek, weekAnchor:weekAnchor, weekBase:weekBase, checkins:checkins, weeklyReflections:weeklyReflections, showCheck:showCheck, showWeekOverview:showWeekOverview, classNotes:classNotes, skips:skips, cardState:cardState, inbox:inbox, longPlans:longPlans, memo:memo, semesterId:d.semesterId || null};
 }
 
 function loadData(){
@@ -1774,9 +2101,17 @@ function shouldRemindProgress(plan){
 
 function reminderPoints(plan){
   var out = [];
+  if(!plan) return out;
   if(plan.closedAt) return out;
   if((plan.completion || 0) >= 100) return out;
   if(!plan.remindStart && !plan.remindDdl && !plan.remindProgress) return out;
+  /* DDL 只认「到某天某点」，跟计划有没有排时段无关，先单独算。
+     以前这里把 DDL 放在 planRange 判空之后，导致「随时/待重排」的计划连 DDL 提醒一起丢了。 */
+  var ddlTs = plan.remindDdl ? ddlAtTs(plan.ddlAt) : 0;
+  if(ddlTs > 0){
+    out.push({key: plan.id + ":ddl", title: plan.task, when: ddlTs, kind: "ddl",
+      text: "「" + plan.task + "」已到 DDL，尚未完成"});
+  }
   var range = planRange(plan);
   if(!range) return out;
   var d = parseDate(plan.date);
@@ -1785,10 +2120,8 @@ function reminderPoints(plan){
   var endTs = timeToTs(d, range.end);
   if(hm(range.end) <= hm(range.start)) endTs += 86400000;  // 跨午夜（如 00:30–01:00）
   if(plan.remindStart) out.push({key: plan.id + ":start", title: plan.task, when: startTs - 300000, kind: "start", text: "「" + plan.task + "」将在 5 分钟后开始"});
-  if(plan.remindDdl){
-    var ddlTs = ddlAtTs(plan.ddlAt);
-    if(!ddlTs) ddlTs = endTs;
-    out.push({key: plan.id + ":ddl", title: plan.task, when: ddlTs, kind: "ddl", text: "「" + plan.task + "」已到 DDL，尚未完成"});
+  if(plan.remindDdl && !ddlTs){
+    out.push({key: plan.id + ":ddl", title: plan.task, when: endTs, kind: "ddl", text: "「" + plan.task + "」已到 DDL，尚未完成"});
   }
   if(shouldRemindProgress(plan)) out.push({key: plan.id + ":progress", title: plan.task, when: endTs + 900000, kind: "progress", text: "「" + plan.task + "」已结束 15 分钟，还没填进度，点开填写"});
   return out;
@@ -2193,6 +2526,7 @@ function renderToday(){
     todayUnits.map(function(u){
       return u.arr.length > 1 ? planGroupCardHTML(u.arr, u.day) : planCardHTML(u.day[0]);
     }).join("") : '<div class="empty">今天还没有计划，点右上角 ＋ 添加</div>';
+  renderDdlBox();
 }
 
 /* ============ 计划颜色（只影响色块，不影响节次小蓝点） ============ */
@@ -2562,6 +2896,532 @@ function lpCardHTML(lp){
       '<span class="lp-tag' + (curDone >= lp.target ? " ok" : "") + '">本组 ' + curDone + '/' + lp.target + '</span></div>' +
   '</div>';
 }
+/* ============ 备忘：DDL + 可以做的事 ============ */
+var MEMO_SORT_KEY = "planTrackerMemoSortV1";
+var memoFolderFilter = "all";      /* all | 文件夹 id | __none */
+var memoTodoSort = "created";      /* created | recent | folder */
+var memoEditing = null;            /* {kind, id} */
+var memoPickedType = "ddl";
+var memoPickedFolder = null;
+var memoPickedTags = [];
+var memoDdlFolded = false;
+var pickTodoId = null;
+try{
+  var _ms = localStorage.getItem(MEMO_SORT_KEY);
+  if(_ms){ var _o = JSON.parse(_ms); if(_o.sort) memoTodoSort = _o.sort; if(typeof _o.folded === "boolean") memoDdlFolded = _o.folded; }
+}catch(e){}
+function memoSavePrefs(){ try{ localStorage.setItem(MEMO_SORT_KEY, JSON.stringify({sort: memoTodoSort, folded: memoDdlFolded})); }catch(e){} }
+
+/* 计划里设了 DDL 提醒的，也进 DDL 板块；不改存数据，渲染时并进来，改计划这里跟着变 */
+function planDdlEntries(){
+  var out = [];
+  (data.plans || []).forEach(function(p){
+    if(!p.remindDdl || !p.ddlAt) return;
+    if(p.closedAt) return;
+    if((p.completion || 0) >= 100) return;
+    var m = String(p.ddlAt).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if(!m) return;
+    out.push({id: "plan:" + p.id, planId: p.id, title: p.task, due: m[1] + "-" + m[2] + "-" + m[3],
+      folderId: null, done: false, doneAt: null, createdAt: Number(p.createdAt) || 0, updatedAt: 0});
+  });
+  return out;
+}
+function ddlEntries(){
+  var mine = memoOf().ddl.map(function(x){
+    return {id:x.id, planId:null, title:x.title, due:x.due, folderId:x.folderId,
+      done:x.done, doneAt:x.doneAt, createdAt:x.createdAt, updatedAt:x.updatedAt};
+  });
+  return mine.concat(planDdlEntries()).sort(function(a, b){
+    if(a.due !== b.due) return a.due < b.due ? -1 : 1;   /* 先到期优先 */
+    return (a.createdAt || 0) - (b.createdAt || 0);
+  });
+}
+function ddlTone(left){
+  if(left <= 2) return "urgent";
+  if(left <= 5) return "warn";
+  return "";
+}
+function ddlLeftText(due){
+  var n = ddlLeft(due);
+  if(n < 0) return "逾期 " + (-n) + " 天";
+  if(n === 0) return "今天截止";
+  if(n === 1) return "明天截止";
+  return "还剩 " + n + " 天";
+}
+/* 今日框里只放 5 天内到期（含已逾期）且没完成的 */
+function ddlSoon(){
+  return ddlEntries().filter(function(x){ return !x.done && ddlLeft(x.due) <= 5; });
+}
+function ddlRowHTML(it){
+  var left = ddlLeft(it.due), tone = ddlTone(left);
+  var isPlan = !!it.planId;
+  var cls = "memo-item" + (tone ? " " + tone : "") + (it.done ? " done" : "");
+  var tags = "";
+  if(it.folderId && memoFolderName(it.folderId)) tags += '<span class="mi-tag">' + esc(memoFolderName(it.folderId)) + '</span>';
+  return '<div class="' + cls + '" data-ddl="' + esc(it.id) + '">' +
+    '<button type="button" class="mi-check' + (it.done ? " on" : "") + '" data-ddl-tick="' + esc(it.id) +
+      '" aria-label="标记完成">✓</button>' +
+    '<div class="mi-main"><div class="mi-title">' + esc(it.title) + '</div>' +
+      '<div class="mi-meta"><span class="mi-due ' + tone + '">' + it.due.slice(5).replace("-", "/") + " · " +
+        ddlLeftText(it.due) + '</span>' + tags +
+        (isPlan ? '<span class="mi-src">来自计划</span>' : "") + '</div></div>' +
+    (isPlan ? "" : '<button type="button" class="mi-menu" data-ddl-edit="' + esc(it.id) + '" aria-label="编辑">⋯</button>') +
+  '</div>';
+}
+function todoRowHTML(it){
+  var tags = (it.tags || []).map(function(t){ return '<span class="mi-tag">#' + esc(t) + '</span>'; }).join("");
+  var fname = it.folderId ? memoFolderName(it.folderId) : "";
+  return '<div class="memo-item' + (it.done ? " done" : "") + '" data-todo="' + esc(it.id) + '">' +
+    '<button type="button" class="mi-check' + (it.done ? " on" : "") + '" data-todo-tick="' + esc(it.id) +
+      '" aria-label="做完了">✓</button>' +
+    '<div class="mi-main"><div class="mi-title">' + esc(it.title) + '</div>' +
+      '<div class="mi-meta">' +
+        (fname ? '<span class="mi-tag">' + esc(fname) + '</span>' : "") + tags +
+        (it.times > 0 ? '<span class="mi-times">做过 ' + it.times + ' 次</span>' : "") +
+      '</div></div>' +
+    '<button type="button" class="mi-menu" data-todo-edit="' + esc(it.id) + '" aria-label="编辑">⋯</button>' +
+  '</div>';
+}
+
+/* ---------- 备忘页 ---------- */
+function renderMemo(){
+  renderMemoEntry();
+  var ddlBox = document.getElementById("memo-ddl-list");
+  if(!ddlBox) return;
+  var list = ddlEntries();
+  var open = list.filter(function(x){ return !x.done; });
+  var done = list.filter(function(x){ return x.done; })
+    .sort(function(a, b){ return (b.doneAt || 0) - (a.doneAt || 0); });
+  var html = open.length ? open.map(ddlRowHTML).join("")
+    : '<div class="memo-empty">还没有 DDL。作业、报名、退课、交材料这种「过了就没了」的事写这儿，' +
+      '不用管什么时候做，截止前 5 天会在今日页提醒你。</div>';
+  if(done.length){
+    html += '<div class="memo-sec-hd" style="margin:12px 2px 8px;"><b style="font-size:12.5px;color:#94a3b8;">已完成</b>' +
+            '<em>' + done.length + ' 件</em><button type="button" id="memo-done-toggle" style="background:#f1f5f9;color:#64748b;">' +
+            (memoDoneOpen ? "收起" : "展开") + '</button></div>';
+    html += '<div id="memo-done-list"' + (memoDoneOpen ? "" : ' style="display:none"') + '>' +
+            done.map(ddlRowHTML).join("") + '</div>';
+  }
+  ddlBox.innerHTML = html;
+
+  renderMemoFolders();
+  renderMemoTodos();
+}
+var memoDoneOpen = false;
+function renderMemoFolders(){
+  var box = document.getElementById("memo-folders");
+  if(!box) return;
+  var fs = memoFolders();
+  var used = {};
+  memoOf().todos.forEach(function(t){ if(!t.done) used[t.folderId || "__none"] = 1; });
+  var html = '<button type="button" class="memo-chip' + (memoFolderFilter === "all" ? " on" : "") +
+             '" data-mfold="all">全部</button>';
+  fs.forEach(function(f){
+    html += '<button type="button" class="memo-chip' + (memoFolderFilter === f.id ? " on" : "") +
+            '" data-mfold="' + esc(f.id) + '">' + esc(f.name) + '</button>';
+  });
+  if(used["__none"]) html += '<button type="button" class="memo-chip' + (memoFolderFilter === "__none" ? " on" : "") +
+            '" data-mfold="__none">未分类</button>';
+  box.innerHTML = html;
+}
+function renderMemoTodos(){
+  var box = document.getElementById("memo-todo-list");
+  if(!box) return;
+  var all = memoOf().todos;
+  var openList = all.filter(function(t){ return !t.done; });
+  if(memoFolderFilter !== "all"){
+    openList = openList.filter(function(t){
+      return memoFolderFilter === "__none" ? !t.folderId : t.folderId === memoFolderFilter;
+    });
+  }
+  if(memoTodoSort === "recent"){
+    openList.sort(function(a, b){ return (b.lastDoneAt || 0) - (a.lastDoneAt || 0) || (b.createdAt || 0) - (a.createdAt || 0); });
+  }else if(memoTodoSort === "folder"){
+    openList.sort(function(a, b){
+      var fa = a.folderId ? memoFolderName(a.folderId) : "\uffff";
+      var fb = b.folderId ? memoFolderName(b.folderId) : "\uffff";
+      if(fa !== fb) return fa < fb ? -1 : 1;
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+  }else{
+    openList.sort(function(a, b){ return (b.createdAt || 0) - (a.createdAt || 0); });
+  }
+  var cnt = document.getElementById("memo-todo-count");
+  if(cnt) cnt.textContent = openList.length ? "共 " + openList.length + " 件没做" : "都做完了";
+  var sortBtn = document.getElementById("memo-sort-btn");
+  if(sortBtn) sortBtn.textContent = memoTodoSort === "recent" ? "按最近做过"
+    : (memoTodoSort === "folder" ? "按文件夹" : "按创建时间");
+
+  var html = openList.length ? openList.map(todoRowHTML).join("")
+    : '<div class="memo-empty">' + (memoFolderFilter === "all"
+        ? "这里放「想做但没定时间」的事：读完某本书、整理相册、给谁打个电话。没有截止日，什么时候做都行。"
+        : "这个文件夹里没有待办。") + '</div>';
+  var done = all.filter(function(t){ return t.done; }).sort(function(a, b){ return (b.doneAt || 0) - (a.doneAt || 0); });
+  if(done.length){
+    html += '<div class="memo-sec-hd" style="margin:12px 2px 8px;"><b style="font-size:12.5px;color:#94a3b8;">已完成</b>' +
+            '<em>' + done.length + ' 件</em><button type="button" id="memo-todo-done-toggle" style="background:#f1f5f9;color:#64748b;">' +
+            (memoTodoDoneOpen ? "收起" : "展开") + '</button></div>';
+    html += '<div' + (memoTodoDoneOpen ? "" : ' style="display:none"') + '>' + done.map(todoRowHTML).join("") + '</div>';
+  }
+  box.innerHTML = html;
+}
+var memoTodoDoneOpen = false;
+
+function renderMemoEntry(){
+  var sub = document.getElementById("memo-entry-sub");
+  var badge = document.getElementById("memo-entry-badge");
+  if(!sub || !badge) return;
+  var soon = ddlSoon();
+  var openTodos = memoOf().todos.filter(function(t){ return !t.done; }).length;
+  var txt = [];
+  if(soon.length) txt.push(soon.length + " 个 DDL 快到");
+  if(openTodos) txt.push(openTodos + " 件可以做的事");
+  sub.textContent = txt.length ? txt.join(" · ") : "DDL 和「可以做的事」都放这儿";
+  if(soon.length){ badge.style.display = ""; badge.textContent = soon.length; }
+  else badge.style.display = "none";
+}
+/* 今日页那块：5 天内才出现，3–5 天黄、2 天内红 */
+function renderDdlBox(){
+  var box = document.getElementById("ddl-box");
+  if(!box) return;
+  var soon = ddlSoon();
+  if(!soon.length){ box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  var worst = soon.reduce(function(m, x){ return Math.min(m, ddlLeft(x.due)); }, 99);
+  box.classList.toggle("urgent", worst <= 2);
+  box.classList.toggle("folded", memoDdlFolded);
+  var foldBtn = document.getElementById("ddb-fold");
+  if(foldBtn){ foldBtn.textContent = memoDdlFolded ? "▸" : "▾"; foldBtn.setAttribute("aria-expanded", memoDdlFolded ? "false" : "true"); }
+  var hint = document.getElementById("ddb-hint");
+  if(hint) hint.textContent = soon.length + " 件 · 最急的一件" + ddlLeftText(soon[0].due);
+  var list = document.getElementById("ddb-list");
+  if(list) list.innerHTML = soon.slice(0, 4).map(ddlRowHTML).join("");
+}
+
+/* ---------- 打开 / 关闭 ---------- */
+var memoPushed = false;   /* 备忘页占了一条历史记录，返回键先关它，而不是退出 App */
+function openMemo(){
+  var pg = document.getElementById("memo-page");
+  if(!pg) return;
+  renderMemo();
+  pg.classList.add("open");
+  document.body.style.overflow = "hidden";
+  if(!memoPushed){
+    try{ history.pushState({memo:1}, "", ""); memoPushed = true; }catch(e){}
+  }
+}
+function closeMemo(fromPop){
+  var pg = document.getElementById("memo-page");
+  if(!pg) return;
+  pg.classList.remove("open");
+  document.body.style.overflow = "";
+  renderDdlBox(); renderMemoEntry();
+  if(memoPushed && !fromPop){
+    memoPushed = false;
+    try{ history.back(); }catch(e){}
+    return;
+  }
+  memoPushed = false;
+}
+window.addEventListener("popstate", function(){
+  if(memoPushed) closeMemo(true);
+});
+
+/* ---------- 勾选 ---------- */
+function tickDdl(id){
+  if(id.indexOf("plan:") === 0){
+    var pid = id.slice(5), p = data.plans.filter(function(x){ return x.id === pid; })[0];
+    toast(p ? "这条跟着计划走：把「" + p.task + "」的完成度改成 100%，它就不在这儿了" : "这条来自计划");
+    return;
+  }
+  var it = memoFind("ddl", id);
+  if(!it) return;
+  if(it.done){
+    it.done = false; it.doneAt = null; it.updatedAt = Date.now();
+    saveData(); renderMemo(); renderDdlBox(); toast("已撤回");
+    return;
+  }
+  it.done = true; it.doneAt = Date.now(); it.updatedAt = Date.now();
+  saveData(); renderMemo(); renderDdlBox();
+  congrats();
+}
+function openPick(id){
+  var it = memoFind("todos", id);
+  if(!it) return;
+  pickTodoId = id;
+  document.getElementById("pick-title").textContent = it.title;
+  document.getElementById("pick-backdrop").classList.add("open");
+  document.getElementById("pick-sheet").classList.add("open");
+}
+function closePick(){
+  pickTodoId = null;
+  document.getElementById("pick-backdrop").classList.remove("open");
+  document.getElementById("pick-sheet").classList.remove("open");
+}
+function pickAgain(){
+  var it = memoFind("todos", pickTodoId);
+  closePick();
+  if(!it) return;
+  it.times = (it.times || 0) + 1;
+  it.lastDoneAt = Date.now();
+  it.updatedAt = Date.now();
+  saveData(); renderMemo(); renderMemoEntry();
+  toast("记下了，这是第 " + it.times + " 次");
+}
+function pickStoreDone(){
+  var it = memoFind("todos", pickTodoId);
+  closePick();
+  if(!it) return;
+  it.done = true; it.doneAt = Date.now(); it.updatedAt = Date.now();
+  saveData(); renderMemo(); renderMemoEntry();
+  congrats();
+}
+function undoDone(kind, id){
+  var it = memoFind(kind, id);
+  if(!it) return;
+  it.done = false; it.doneAt = null; it.updatedAt = Date.now();
+  saveData(); renderMemo(); renderDdlBox(); renderMemoEntry();
+  toast("已放回未完成");
+}
+
+/* ---------- 庆祝 ---------- */
+function congrats(sub){
+  var el = document.getElementById("congrats");
+  if(!el){
+    el = document.createElement("div");
+    el.id = "congrats";
+    el.className = "congrats";
+    el.innerHTML = '<div class="cg-card"><div class="cg-emo">🎉</div><b>Congratulations！</b>' +
+      '<em id="cg-sub">一步一进，新增一分自由</em><button type="button" class="cg-ok" id="cg-ok">好</button></div>';
+    document.body.appendChild(el);
+    el.addEventListener("click", function(e){
+      if(e.target.id === "cg-ok" || e.target === el) el.classList.remove("open");
+    });
+  }
+  var s = el.querySelector("#cg-sub");
+  if(s) s.textContent = sub || "一步一进，新增一分自由";
+  el.classList.add("open");
+  clearTimeout(el._t);
+  el._t = setTimeout(function(){ el.classList.remove("open"); }, 2600);
+}
+
+/* ---------- 新建 / 编辑 ---------- */
+function renderMemoType(){
+  document.querySelectorAll("#memo-type button").forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-mtype") === memoPickedType);
+  });
+  var isDdl = memoPickedType === "ddl";
+  document.getElementById("memo-due-wrap").style.display = isDdl ? "" : "none";
+  document.getElementById("memo-tag-wrap").style.display = isDdl ? "none" : "";
+  document.getElementById("memo-sheet-title").textContent =
+    (memoEditing ? "编辑" : "新建") + (isDdl ? " DDL" : " · 可以做的事");
+  document.getElementById("memo-title").placeholder = isDdl
+    ? "例如：交课程设计报告" : "例如：读完《人类简史》";
+}
+function renderMemoTags(){
+  var box = document.getElementById("memo-tag-list");
+  if(!box) return;
+  box.innerHTML = memoPickedTags.map(function(t, i){
+    return '<span class="memo-tag">' + esc(t) + '<i data-mtag-del="' + i + '">✕</i></span>';
+  }).join("");
+}
+function renderMemoFolderChips(){
+  var box = document.getElementById("memo-folder-row");
+  if(!box) return;
+  var html = '<button type="button" class="memo-chip' + (!memoPickedFolder ? " on" : "") + '" data-mfsel="">不分类</button>';
+  memoFolders().forEach(function(f){
+    html += '<button type="button" class="memo-chip' + (memoPickedFolder === f.id ? " on" : "") +
+            '" data-mfsel="' + esc(f.id) + '">' + esc(f.name) + '</button>';
+  });
+  box.innerHTML = html;
+}
+function openMemoSheet(kind, id){
+  memoEditing = id ? {kind: kind, id: id} : null;
+  memoPickedType = kind || "ddl";
+  memoPickedFolder = null;
+  memoPickedTags = [];
+  var it = id ? memoFind(kind, id) : null;
+  if(it){
+    memoPickedFolder = it.folderId || null;
+    if(kind === "todo") memoPickedTags = (it.tags || []).slice();
+  }
+  document.getElementById("memo-title").value = it ? it.title : "";
+  document.getElementById("memo-due").value = it && it.due ? it.due : todayStr();
+  document.getElementById("memo-tag-input").value = "";
+  document.getElementById("memo-folder-new").value = "";
+  document.getElementById("memo-delete").style.display = it ? "" : "none";
+  renderMemoType(); renderMemoTags(); renderMemoFolderChips();
+  document.getElementById("memo-backdrop").classList.add("open");
+  document.getElementById("memo-sheet").classList.add("open");
+  setTimeout(function(){ try{ document.getElementById("memo-title").focus(); }catch(e){} }, 260);
+}
+function closeMemoSheet(){
+  document.getElementById("memo-backdrop").classList.remove("open");
+  document.getElementById("memo-sheet").classList.remove("open");
+  memoEditing = null;
+}
+function saveMemoSheet(){
+  var title = document.getElementById("memo-title").value.trim();
+  if(!title){ toast("写点什么再保存"); return; }
+  var isDdl = memoPickedType === "ddl";
+  var due = document.getElementById("memo-due").value;
+  if(isDdl && !isDateStr(due)){ toast("选个截止日期"); return; }
+  var m = memoOf(), now = Date.now();
+  var wasEdit = !!memoEditing;
+  if(memoEditing){
+    var it = memoFind(memoEditing.kind, memoEditing.id);
+    if(!it){ closeMemoSheet(); return; }
+    /* 改类型：换到另一个列表里 */
+    if(memoEditing.kind !== memoPickedType){
+      var fromArr = memoEditing.kind === "ddl" ? m.ddl : m.todos;
+      var idx = fromArr.indexOf(it);
+      if(idx >= 0) fromArr.splice(idx, 1);
+      var fresh = memoPickedType === "ddl"
+        ? {id: it.id, title: title, due: due, folderId: memoPickedFolder, done: it.done, doneAt: it.doneAt,
+           createdAt: it.createdAt, updatedAt: now}
+        : {id: it.id, title: title, folderId: memoPickedFolder, tags: memoPickedTags.slice(0, 4),
+           times: it.times || 0, lastDoneAt: it.lastDoneAt || null, done: it.done, doneAt: it.doneAt,
+           createdAt: it.createdAt, updatedAt: now};
+      (memoPickedType === "ddl" ? m.ddl : m.todos).push(fresh);
+    }else{
+      it.title = title; it.folderId = memoPickedFolder; it.updatedAt = now;
+      if(isDdl) it.due = due;
+      else it.tags = memoPickedTags.slice(0, 4);
+    }
+  }else if(isDdl){
+    m.ddl.push({id: uid(), title: title, due: due, folderId: memoPickedFolder, done: false, doneAt: null,
+      createdAt: now, updatedAt: now});
+  }else{
+    m.todos.push({id: uid(), title: title, folderId: memoPickedFolder, tags: memoPickedTags.slice(0, 4),
+      times: 0, lastDoneAt: null, done: false, doneAt: null, createdAt: now, updatedAt: now});
+  }
+  saveData(); closeMemoSheet(); renderMemo(); renderDdlBox(); renderMemoEntry();
+  var pageOpen = document.getElementById("memo-page").classList.contains("open");
+  if(pageOpen) toast("已保存");
+  else if(isDdl) toast(wasEdit ? "已保存" : "已记下，截止前 5 天会出现在今日页");
+  else toast(wasEdit ? "已保存" : "已记下，在「全部 → 备忘」里");
+}
+function deleteMemoItem(){
+  if(!memoEditing) return;
+  var m = memoOf();
+  var arr = memoEditing.kind === "ddl" ? m.ddl : m.todos;
+  var it = memoFind(memoEditing.kind, memoEditing.id);
+  var idx = it ? arr.indexOf(it) : -1;
+  if(idx >= 0) arr.splice(idx, 1);
+  saveData(); closeMemoSheet(); renderMemo(); renderDdlBox();
+  toast("已删除");
+}
+function initMemo(){
+  var $ = function(id){ return document.getElementById(id); };
+  if(!$("memo-page")) return;
+  $("memo-entry").addEventListener("click", openMemo);
+  $("memo-back").addEventListener("click", function(){ closeMemo(); });
+  $("memo-add").addEventListener("click", function(){ openMemoSheet("ddl"); });
+  $("memo-add-ddl").addEventListener("click", function(){ openMemoSheet("ddl"); });
+  $("memo-add-todo").addEventListener("click", function(){ openMemoSheet("todo"); });
+  $("ddb-more").addEventListener("click", openMemo);
+  $("ddb-fold").addEventListener("click", function(e){
+    e.stopPropagation();
+    memoDdlFolded = !memoDdlFolded; memoSavePrefs(); renderDdlBox();
+  });
+  $("ddb-title").addEventListener("click", function(){
+    memoDdlFolded = !memoDdlFolded; memoSavePrefs(); renderDdlBox();
+  });
+  /* 今日页的「记个 DDL / 记件事」：就地新建，不用先进备忘页 */
+  $("today-memo-row").addEventListener("click", function(e){
+    var b = e.target.closest("[data-memo-new]");
+    if(b) openMemoSheet(b.getAttribute("data-memo-new"));
+  });
+
+  /* 备忘页内所有点击走委托，列表重绘后不用重绑 */
+  $("memo-page").addEventListener("click", function(e){
+    var t = e.target.closest("[data-ddl-tick],[data-ddl-edit],[data-todo-tick],[data-todo-edit],[data-mfold],#memo-sort-btn,#memo-done-toggle,#memo-todo-done-toggle");
+    if(!t) return;
+    if(t.hasAttribute("data-ddl-tick")){ tickDdl(t.getAttribute("data-ddl-tick")); return; }
+    if(t.hasAttribute("data-ddl-edit")){ openMemoSheet("ddl", t.getAttribute("data-ddl-edit")); return; }
+    if(t.hasAttribute("data-todo-tick")){
+      var tid = t.getAttribute("data-todo-tick"), it = memoFind("todos", tid);
+      if(it && it.done) undoDone("todos", tid); else openPick(tid);
+      return;
+    }
+    if(t.hasAttribute("data-todo-edit")){ openMemoSheet("todo", t.getAttribute("data-todo-edit")); return; }
+    if(t.hasAttribute("data-mfold")){ memoFolderFilter = t.getAttribute("data-mfold"); renderMemo(); return; }
+    if(t.id === "memo-sort-btn"){
+      memoTodoSort = memoTodoSort === "created" ? "recent" : (memoTodoSort === "recent" ? "folder" : "created");
+      memoSavePrefs(); renderMemo(); return;
+    }
+    if(t.id === "memo-done-toggle"){ memoDoneOpen = !memoDoneOpen; renderMemo(); return; }
+    if(t.id === "memo-todo-done-toggle"){ memoTodoDoneOpen = !memoTodoDoneOpen; renderMemo(); return; }
+  });
+  /* 今日框里的勾也能直接点 */
+  $("ddl-box").addEventListener("click", function(e){
+    var t = e.target.closest("[data-ddl-tick],#ddb-more");
+    if(!t) return;
+    if(t.id === "ddb-more"){ openMemo(); return; }
+    if(t.hasAttribute("data-ddl-tick")) tickDdl(t.getAttribute("data-ddl-tick"));
+  });
+
+  /* 做完之后的两条路 */
+  $("pick-again").addEventListener("click", pickAgain);
+  $("pick-done").addEventListener("click", pickStoreDone);
+  $("pick-cancel").addEventListener("click", closePick);
+  $("pick-backdrop").addEventListener("click", closePick);
+
+  /* 新建 / 编辑弹层 */
+  document.querySelectorAll("#memo-type button").forEach(function(b){
+    b.addEventListener("click", function(){ memoPickedType = b.getAttribute("data-mtype"); renderMemoType(); });
+  });
+  $("memo-sheet-close").addEventListener("click", closeMemoSheet);
+  $("memo-cancel2").addEventListener("click", closeMemoSheet);
+  $("memo-backdrop").addEventListener("click", closeMemoSheet);
+  $("memo-save").addEventListener("click", saveMemoSheet);
+  $("memo-delete").addEventListener("click", function(){
+    askConfirm("删除这一条？", "删掉之后就找不回来了。", deleteMemoItem);
+  });
+  $("memo-folder-row").addEventListener("click", function(e){
+    var b = e.target.closest("[data-mfsel]");
+    if(!b) return;
+    memoPickedFolder = b.getAttribute("data-mfsel") || null;
+    renderMemoFolderChips();
+  });
+  $("memo-folder-add").addEventListener("click", function(){
+    var inp = $("memo-folder-new"), name = inp.value.trim();
+    if(!name){ toast("先给文件夹起个名字"); return; }
+    var fs = memoFolders();
+    var exist = fs.filter(function(f){ return f.name === name; })[0];
+    if(exist){ memoPickedFolder = exist.id; inp.value = ""; renderMemoFolderChips(); return; }
+    var f = {id: uid(), name: name.slice(0, 10)};
+    fs.push(f); memoPickedFolder = f.id; inp.value = "";
+    saveData(); renderMemoFolderChips(); renderMemoFolders();
+    toast("已新建文件夹「" + f.name + "」");
+  });
+  $("memo-tag-add").addEventListener("click", addMemoTag);
+  $("memo-tag-input").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); addMemoTag(); }
+  });
+  $("memo-tag-list").addEventListener("click", function(e){
+    var d = e.target.closest("[data-mtag-del]");
+    if(!d) return;
+    memoPickedTags.splice(Number(d.getAttribute("data-mtag-del")), 1);
+    renderMemoTags();
+  });
+  $("memo-title").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); if(memoPickedType === "ddl") $("memo-due").focus(); else saveMemoSheet(); }
+  });
+}
+function addMemoTag(){
+  var inp = document.getElementById("memo-tag-input");
+  var t = inp.value.trim().replace(/^#/, "");
+  if(!t) return;
+  if(memoPickedTags.length >= 4){ toast("标签最多 4 个"); return; }
+  if(memoPickedTags.indexOf(t) >= 0){ inp.value = ""; return; }
+  memoPickedTags.push(t.slice(0, 8));
+  inp.value = "";
+  renderMemoTags();
+}
+
+/* ============ 备忘结束 ============ */
+
 function renderLongPlans(){
   var box = document.getElementById("long-plans");
   if(!box) return;
@@ -4514,7 +5374,7 @@ function semStats(id){
 function blankData(mode){
   mode = mode === "grad" ? "grad" : "school";
   return {slots: cloneSlots(mode === "grad" ? GRAD_SLOTS : DEFAULT_SLOTS), slotMode: mode,
-    courses:[], plans:[], inbox:[], longPlans:[], currentWeek:1, weekAnchor: mondayOf(todayStr()), weekBase:1, checkins:[], weeklyReflections:[],
+    courses:[], plans:[], inbox:[], longPlans:[], memo:{folders:[], ddl:[], todos:[]}, currentWeek:1, weekAnchor: mondayOf(todayStr()), weekBase:1, checkins:[], weeklyReflections:[],
     showCheck:true, showWeekOverview:true, classNotes:[], skips:[],
     cardState: (typeof data !== "undefined" && data && data.cardState) ? JSON.parse(JSON.stringify(data.cardState)) : {seen:{}, lastVersion:null},
     semesterId: semState ? semState.current : null};
@@ -4723,8 +5583,7 @@ function onGradToggle(){
 
 function renderData(){
   document.getElementById("data-note").textContent =
-    "当前学期：" + semCurrentName() + " · " + data.courses.length + " 门课程、" + data.plans.length + " 条计划、" + data.slots.length + " 个节次。请定期导出 JSON 备份。";
-  var cb = document.getElementById("opt-show-check");
+    "当前学期：" + semCurrentName() + " · " + data.courses.length + " 门课程、" + data.plans.length + " 条计划、" + data.slots.length + " 个节次。请定期导出 JSON 备份。";  var cb = document.getElementById("opt-show-check");
   if(cb) cb.checked = data.showCheck !== false;
   var cw = document.getElementById("opt-show-week");
   if(cw) cw.checked = data.showWeekOverview !== false;
@@ -4737,6 +5596,76 @@ function renderData(){
     (slotMode() === "grad" ? "研究生时间轴（半小时）" : "本科时间轴（14 节）");
   if(document.getElementById("sem-list")) renderSemSheet();
   renderVersionHint();
+  renderRemindState();
+}
+/* 下一条要响的提醒：所有计划里最近的一个未来时间点 */
+function nextReminderPoint(){
+  var now = Date.now(), best = null;
+  (data.plans || []).forEach(function(p){
+    reminderPoints(p).forEach(function(it){
+      if(it.when > now && (!best || it.when < best.when)) best = it;
+    });
+  });
+  return best;
+}
+function fmtWhen(ts){
+  var d = new Date(ts);
+  var day = toDateStr(d), diff = ts - Date.now();
+  var tag = day === todayStr() ? "今天"
+    : (day === lpShift(todayStr(), 1) ? "明天"
+    : (day === lpShift(todayStr(), -1) ? "昨天" : day.slice(5).replace("-", "/")));
+  var mins = Math.round(diff / 60000);
+  var left = Math.abs(mins) < 60 ? Math.abs(mins) + " 分钟"
+    : (Math.abs(mins) < 1440 ? Math.round(Math.abs(mins) / 60) + " 小时"
+    : Math.round(Math.abs(mins) / 1440) + " 天");
+  return tag + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + "（" + (diff >= 0 ? "还有 " : "已过 ") + left + "）";
+}
+function renderRemindState(){
+  var el = document.getElementById("remind-state");
+  if(!el) return;
+  var now = Date.now(), total = 0;
+  (data.plans || []).forEach(function(p){
+    total += reminderPoints(p).filter(function(x){ return x.when > now; }).length;
+  });
+  var nx = nextReminderPoint();
+  var setBtn = document.getElementById("btn-open-notify-settings");
+  if(isInApp()){
+    var perm = "unknown";
+    try{ perm = window.AndroidBridge.getNotifyPermission(); }catch(e){}
+    if(perm === "denied"){
+      if(setBtn) setBtn.style.display = "";
+      el.textContent = "⚠️ 系统通知被关掉了，提醒发不出来。点下面「打开系统通知设置」，把本应用的通知打开。";
+      return;
+    }
+    if(setBtn) setBtn.style.display = "none";
+    if(perm === "no_exact"){
+      el.textContent = (total ? "已排好 " + total + " 条提醒，下一条在 " + fmtWhen(nx.when) + "。" : "现在没有待发的提醒。") +
+        " 系统没给「精确闹钟」权限，响铃可能晚几分钟——想准点的话，去手机设置 → 应用 → 特殊权限 → 闹钟和提醒，允许本应用。";
+      return;
+    }
+    el.textContent = total
+      ? "已排好 " + total + " 条提醒，下一条在 " + fmtWhen(nx.when) + "。关掉 App 也会响。"
+      : "现在没有待发的提醒。给计划勾上「开始提醒」或「DDL 提醒」之后，这里会显示出下一条。";
+  }else{
+    if(setBtn) setBtn.style.display = "none";
+    el.textContent = total
+      ? "已排好 " + total + " 条提醒，下一条在 " + fmtWhen(nx.when) + "。网页版要页面开着才会弹提示，想稳定收到请装 App。"
+      : "现在没有待发的提醒。网页版要页面开着才会弹提示，想稳定收到请装 App。";
+  }
+}
+function initRemindUI(){
+  var t = document.getElementById("btn-test-remind");
+  if(t) t.addEventListener("click", function(){
+    if(isInApp()){
+      try{ window.AndroidBridge.testReminder(); toast("已发出，看看通知栏"); return; }catch(e){}
+    }
+    toast("提醒长这样：「测试计划」将在 5 分钟后开始");
+  });
+  var s = document.getElementById("btn-open-notify-settings");
+  if(s) s.addEventListener("click", function(){
+    try{ window.AndroidBridge.openNotifySettings(); }
+    catch(e){ toast("请在系统设置里找到本应用，打开通知权限"); }
+  });
 }
 function renderVersionHint(){
   var inApp = isInApp();
@@ -4784,7 +5713,7 @@ function autoSyncWeek(){
   saveData();
   return data.currentWeek !== before ? data.currentWeek : 0;
 }
-function refreshAll(){ renderToday(); renderAll(); renderLongPlans(); renderTimetable(); renderReview(); renderData(); renderInbox(); if(data.showWeekOverview !== false) renderWeekOverview(); }
+function refreshAll(){ renderToday(); renderAll(); renderLongPlans(); renderMemo(); renderDdlBox(); renderTimetable(); renderReview(); renderData(); renderInbox(); if(data.showWeekOverview !== false) renderWeekOverview(); }
 
 /* ============ 复盘（周报 / 课前课后 check） ============ */
 /* 某一周（默认当前周）的周一到周日。周次与日期的对应关系挂在锚点上，
@@ -6450,6 +7379,38 @@ function mergeData(local, incoming){
     };
   });
 
+  // 备忘：文件夹按 id 并集；DDL 按 id，较新覆盖、「已完成」取并集；
+  // 「可以做的事」按 id，较新覆盖字段，次数取两边多的那个
+  merged.memo = normalizeMemo(merged.memo);
+  var incMemo = normalizeMemo(incoming.memo);
+  var fIdx = {};
+  merged.memo.folders.forEach(function(f){ fIdx[f.name] = 1; });
+  incMemo.folders.forEach(function(f){
+    if(fIdx[f.name]) return;
+    merged.memo.folders.push({id:f.id, name:f.name});
+    fIdx[f.name] = 1;
+  });
+  function mergeMemoList(kind){
+    var idx = {};
+    merged.memo[kind].forEach(function(x, i){ idx[x.id] = i; });
+    incMemo[kind].forEach(function(x){
+      var i = idx[x.id];
+      if(i == null){ merged.memo[kind].push(Object.assign({}, x)); idx[x.id] = merged.memo[kind].length - 1; return; }
+      var a = merged.memo[kind][i];
+      var useNew = (x.updatedAt || 0) > (a.updatedAt || 0);
+      var o = Object.assign({}, useNew ? x : a);
+      o.id = x.id;
+      o.done = !!(a.done || x.done);          /* 任一端标过完成就算完成，同步回来不会被改回未完成 */
+      o.doneAt = a.doneAt || x.doneAt || null;
+      if(kind === "todos") o.times = Math.max(a.times || 0, x.times || 0);
+      o.createdAt = a.createdAt || x.createdAt;
+      o.updatedAt = Math.max(a.updatedAt || 0, x.updatedAt || 0);
+      merged.memo[kind][i] = o;
+    });
+  }
+  mergeMemoList("ddl");
+  mergeMemoList("todos");
+
   return merged;
 }
 
@@ -6513,7 +7474,7 @@ function onSyncAction(){
 }
 
 /* ============ 应用更新 ============ */
-var APP_VERSION_NAME = "2.4.21";
+var APP_VERSION_NAME = "2.4.22";
 
 function isInApp(){
   return typeof window.AndroidBridge !== "undefined" && window.AndroidBridge != null;
@@ -6658,7 +7619,7 @@ var TUTORIAL_CARDS = [
   {id:"intro-1", group:"第一步 · 认识它", icon:"🚀", title:"三步开始用", sub:"导入课表 → 排计划 → 复盘", points:[
     "这个工具只做三件事：把你的课表铺成时间轴、在空档里排计划、事后填完成度做复盘。没有账号、没有云同步、没有社交。",
     "所有数据都存在这台设备上（localStorage），不联网也不上传。换设备或清理浏览器之前，先在「数据」页导出 JSON 备份。",
-    "底部五个入口：今日、全部计划、课表、周总览、复盘；导出、同步码、时间轴模式这些设置都在「数据」页。",
+    "底部六个入口：今日、全部、课表、周总览、复盘、数据；导出、同步码、时间轴模式这些设置都在「数据」页，「全部」页顶部还能进备忘（DDL 和可以做的事）。",
     "第一次打开还没有课表。去「数据 → 批量导入」贴学校官网导出的 Excel，或手动添加课程，课表立刻就能用。",
     "下面 10 张卡按真实使用顺序排，点「下一个」能一路读完；也可以随时关掉，之后从「数据 → 📖 教程」挑着看。"
   ]},
@@ -6727,6 +7688,25 @@ var TUTORIAL_CARDS = [
 ];
 var tutShowAll = false;
 var UPDATE_CARDS = {
+  "2.4.22": [
+    {id:"upd-2422-1", kind:"feat", icon:"▤", title:"没做的事，单开一间屋子", points:[
+      "「全部」页顶部多了「备忘 · 没做的事」，里面分两块：DDL，和「可以做的事」。",
+      "DDL 只要一个截止日，不用想什么时候做完。离开截止还有 5 天时，它会自己出现在今天，黄底；剩不到 2 天变红底，逾期更红。",
+      "「可以做的事」没有时间，想到就记一笔。可以放进文件夹（一层就够），也能打标签，比如「10 分钟」「图书馆」。",
+      "今天就能记：今日页四个数字下面有两个按钮，「＋ 记个 DDL」「＋ 记件事」，不用先进列表。",
+      "计划里勾了「DDL 提醒」的，会自动出现在 DDL 列表和今天的框里，按先到期排，不用再记一遍。"
+    ]},
+    {id:"upd-2422-2", kind:"feat", icon:"✓", title:"勾掉一件事，会问你然后呢", points:[
+      "想想还是常做的事，选「再做一次」：勾撤回、次数加一，攒着看你做了多少回。",
+      "暂时告一段落，选「存入已完成」：挪到已完成区，想过来了随时能撤回。",
+      "DDL 点完成会弹一句 Congratulations。一步一进，新增一分自由。"
+    ]},
+    {id:"upd-2422-3", kind:"fix", icon:"🔔", title:"提醒这次是真的会响了", points:[
+      "修了一个隐藏很久的 bug：计划要是没排到具体时段，连只认日期的 DDL 提醒也会一起丢掉。现在 DDL 单独算。",
+      "安卓改用精确闹钟，省电模式下也不再拖到几十分钟后；手机重启或应用升级后，闹钟会自己挂回去。",
+      "「数据」页新增提醒状态：排了几条、下一条几点、通知权限有没有被关。旁边有「发一条测试提醒」，当场就能验证。"
+    ]}
+  ],
   "2.4.21": [
     {id:"upd-2421-1", kind:"feat", icon:"🌗", title:"一天能打几次卡了", points:[
       "新建长计划多了一个「每天几次」：早中晚各背 20 个单词就填 3，一天三顿药填 3，喝水八杯也能填，最多 6 次。",
@@ -7392,7 +8372,7 @@ function switchTab(name){
   var panels = document.querySelectorAll(".panel");
   for(var j=0;j<panels.length;j++){ panels[j].classList.toggle("active", panels[j].id === "tab-" + name); }
   if(name === "today") renderToday();
-  if(name === "all"){ renderAll(); renderLongPlans(); }
+  if(name === "all"){ renderAll(); renderLongPlans(); renderMemoEntry(); }
   if(name === "timetable") renderTimetable();
   if(name === "review") renderReview();
   if(name === "data") renderData();
@@ -7844,6 +8824,8 @@ function init(){
   document.getElementById("btn-ibt-cancel").addEventListener("click", closeInboxDropSheet);
   document.getElementById("ibt-backdrop").addEventListener("click", closeInboxDropSheet);
   renderInbox();
+  initMemo();
+  initRemindUI();
 
   renderSlotEditor();
   syncWeekTabVisibility();

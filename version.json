@@ -1,11 +1,11 @@
 {
-  "versionCode": 34,
-  "versionName": "2.4.21",
-  "apkUrl": "https://coolflower1984.github.io/plantracker/plantracker-open-v2.4.21.apk",
-  "iosVersion": "2.4.21",
+  "versionCode": 35,
+  "versionName": "2.4.22",
+  "apkUrl": "https://coolflower1984.github.io/plantracker/plantracker-open-v2.4.22.apk",
+  "iosVersion": "2.4.22",
   "iosUrl": "https://coolflower1984.github.io/plantracker/ios.html",
   "iosInstall": "Safari 打开 → 分享 → 添加到主屏幕（PWA，无需越狱/无需签名）",
   "webUrl": "https://coolflower1984.github.io/plantracker/web.html",
-  "notes": "长计划支持一天打多次：早中晚各背 20 个单词就设成每天 3 次，一天三顿药、每天八杯水也能设。格子里按次数分段，点一下涨一段、从下往上填，打满整格变实心；点满再点一下是清空这天。卡片底部有「今天 +1」，懒得翻格子时点一下就补一次；过去的日子也能补卡。达标按累计次数算：每组 10 天 × 每天 3 次 = 30 次，打满 24 次这组就算过。长计划还能折叠起来，不影响查看其他计划。",
+  "notes": "「全部」页顶部多了「备忘 · 没做的事」，分 DDL 和「可以做的事」两块。DDL 只填一个截止日：还剩 5 天时自动出现在今天，黄底；2 天内变红，逾期更红，按先到期排。「可以做的事」没有时间，想到就记，能进文件夹、能打标签；勾掉后问你要「再做一次」（次数 +1）还是「存入已完成」（可撤回）。今日页能直接「记个 DDL / 记件事」。计划里勾了 DDL 提醒的会自动并进这个列表。提醒也修了：没排时段的计划不会再连 DDL 提醒一起丢；安卓改用精确闹钟、重启后自动挂回；数据页能看提醒状态，还能发一条测试通知当场验证。",
   "minVersion": "2.2.6"
 }

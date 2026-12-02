@@ -10,7 +10,7 @@
 |---|---|
 | 落地页 | https://coolflower1984.github.io/plantracker/ |
 | 网页版 | https://coolflower1984.github.io/plantracker/web.html |
-| Android APK | https://coolflower1984.github.io/plantracker/plantracker-open-v2.4.21.apk |
+| Android APK | https://coolflower1984.github.io/plantracker/plantracker-open-v2.4.22.apk |
 | iOS（PWA） | https://coolflower1984.github.io/plantracker/ios.html |
 | 版本信息 | https://coolflower1984.github.io/plantracker/version.json |
 
@@ -22,19 +22,21 @@
 | `web.html` | 网页版主程序，单文件应用 |
 | `ios.html` | iOS PWA 版（Safari 添加到主屏幕） |
 | `ios-project.zip` | iOS Xcode 工程打包 |
-| `plantracker-open-v2.4.21.apk` | Android 安装包（公开版，versionCode 34） |
+| `plantracker-open-v2.4.22.apk` | Android 安装包（公开版，versionCode 35） |
 | `version.json` | 版本信息，App 启动时读取以判断是否有新版 |
 | `sw.js` / `manifest.webmanifest` / `icon-*.png` | PWA 资源 |
 
-## 当前版本 v2.4.21
+## 当前版本 v2.4.22
 
-- 长计划支持**一天打多次**：每个计划可设「每天几次」（1–6）。早中晚各背 20 个单词设 3 次，一天三顿药、每天八杯水同理
-- 格子按次数分段填充，点一下累加一段、从下往上涨，打满整格变实心；点满再点一下是清空这天
-- 5 次以上格子太小，改用「已打几次」的数字显示，不再画分段线
-- 卡片底部新增「今天 +1」，来不及翻格子时点一下就补一次；过去的日子同样可以补卡，提示会写「补卡」
-- 每组达标按**累计次数**算：每组 10 天 × 每天 3 次 = 30 次，打满 24 次这组就算过，某天少一次能在别的天补回来
-- 长计划可折叠：点标题折成两行，点「收起」把整个长计划收成一行摘要
-- 「每组完成几次算达标」的输入框不再边打边把自己改回去，离开输入框才收口
+- 「全部」页顶部新增「**备忘 · 没做的事**」，分两块：**DDL** 和**可以做的事**
+- DDL 只填截止日，不排什么时候做完。离开截止还有 **5 天**时自动出现在今日页，**黄底**；剩不到 **2 天转红**，逾期更红；永远按先到期排
+- 今日页摘要下面多了「**记个 DDL**」「**记件事**」两个按钮，随手记不用先进列表
+- 「可以做的事」没有时间：可以建**文件夹**（一层）分类，可以打**标签**，可以按创建时间 / 最近做过 / 文件夹三种方式排
+- 勾掉一件事会问你「然后呢」：**再做一次**（勾撤回、次数 +1，适合习惯类）或**存入已完成**（可撤回）
+- DDL 点完成会弹一句 Congratulations；计划的完成度改成 100%，它挂的 DDL 会自动消失
+- 计划里勾了「DDL 提醒」的，自动并进 DDL 列表和今日那个框，按先到期排，不用重复记
+- **提醒修复**：没排时段的计划不再把 DDL 提醒一起丢掉；安卓改用精确闹钟、开机和升级后自动挂回闹钟；「数据」页能看提醒状态并发一条测试通知当场验证
+- 长计划：一天打多次（每天几次）、分段填充、「今天 +1」、折叠，全部保留
 
 ## 更新流程
 
